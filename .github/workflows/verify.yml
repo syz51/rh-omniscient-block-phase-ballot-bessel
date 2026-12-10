@@ -137,18 +137,18 @@ jobs:
           AXIOM_OUT="$(lake env lean VerifyAxioms.lean)"
           printf '%s\n' "$AXIOM_OUT"
           python3 -c '
-import re, sys
-out = sys.stdin.read()
-allowed = {"propext", "Classical.choice", "Quot.sound"}
-decls = 0
-for m in re.finditer(r"'\''([^'\'']+)'\'' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", out, re.S):
-    decls += 1
-    if m.group(2) is not None:
-        bad = {a.strip() for a in m.group(2).split(",") if a.strip()} - allowed
-        assert not bad, f"{m.group(1)} uses disallowed axioms: {sorted(bad)}"
-assert decls == 12, f"Expected 12 audited declarations, found {decls}"
-print(f"OK: all {decls} Table-A, Headline & Table-B declarations use standard axioms only.")
-' <<< "$AXIOM_OUT"
+          import re, sys
+          out = sys.stdin.read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          decls = 0
+          for m in re.finditer(r"'\''([^'\'']+)'\'' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", out, re.S):
+              decls += 1
+              if m.group(2) is not None:
+                  bad = {a.strip() for a in m.group(2).split(",") if a.strip()} - allowed
+                  assert not bad, f"{m.group(1)} uses disallowed axioms: {sorted(bad)}"
+          assert decls == 12, f"Expected 12 audited declarations, found {decls}"
+          print(f"OK: all {decls} Table-A, Headline & Table-B declarations use standard axioms only.")
+          ' <<< "$AXIOM_OUT"
           ulimit -s unlimited || ulimit -s 65536 || true
           lake env leanchecker Solution
           lake env leanchecker-paranoid Solution
