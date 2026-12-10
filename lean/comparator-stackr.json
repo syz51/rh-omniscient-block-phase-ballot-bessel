@@ -1,0 +1,13 @@
+{
+  "challenge_module": "StatementStackR",
+  "solution_module": "SolutionStackR",
+  "theorem_names": [
+    "BallotBessel.Paper.thm3_stackr_unit_circle_and_fixed_grid"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,46 @@
+name: FLINT / Arb Certificates & LaTeX PDF Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "paper/**"
+      - "scripts/**"
+      - ".github/workflows/verify-paper-flint.yml"
+  pull_request:
+    paths:
+      - "paper/**"
+      - "scripts/**"
+      - ".github/workflows/verify-paper-flint.yml"
+  workflow_dispatch:
+
+jobs:
+  verify-flint-and-paper:
+    name: FLINT / Arb Certificates & LaTeX PDF Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: false
+
+      - name: Run 65- and 95-digit FLINT/Arb verification suite
+        working-directory: scripts
+        run: uv run python verify_flint.py
+
+      - name: Install pinned Tectonic & compile paper/rh-omniscient-block-phase-ballot-bessel.pdf
+        run: |
+          set -euo pipefail
+          TECTONIC_VER="0.17.0"
+          curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VER}/tectonic-${TECTONIC_VER}-x86_64-unknown-linux-gnu.tar.gz"             | tar -xz
+          cd paper
+          ../tectonic -X compile rh-omniscient-block-phase-ballot-bessel.tex
+          ls -lh rh-omniscient-block-phase-ballot-bessel.pdf
+
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: rh-omniscient-block-phase-ballot-bessel-pdf
+          path: paper/rh-omniscient-block-phase-ballot-bessel.pdf

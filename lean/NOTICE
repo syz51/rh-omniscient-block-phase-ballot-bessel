@@ -1,0 +1,40 @@
+rh-omniscient-block-phase-ballot-bessel — Third-Party Apache-2.0 Attribution Notice
+
+Original formalization modules under `lean/BallotBessel/`, `lean/MultiscaleBulk/`,
+`lean/MicroWindow/`, `lean/HardGapBarrier1/`, `lean/Foundations/`, and the top-level
+specification/solution modules are Copyright (c) 2026 Yizhe Sun.
+
+This directory includes minimal transitive-closure prerequisite Lean 4 modules ported
+under the Apache License, Version 2.0 (see `LICENSE-APACHE`), retaining all original
+copyright headers and SPDX-License-Identifier lines:
+
+1. Anthropic `formal-math` (https://github.com/anthropics/formal-math)
+   Commits: `487d55985d80f85f6b749248c513ec43eae38336` and `6bb031d7ecd6f25331359cd20e5d4333f389da9b`
+   Copyright (c) 2026 Anthropic, PBC. Licensed under Apache-2.0.
+   Relocated minimal transitive subset under `lean/FormalMath/` (`Zeta23/`, `MV/`,
+   `LinAlg/`, `Taper/`, `Prelude/`).
+
+2. `PrimeNumberTheoremAnd` (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd)
+   Commits: `6a380f0c4658c04a420a9eb00b1ed62a1e3fde01` (tag `v4.32.2`) and `10e1218932db7e2432aa5881d750acb819e91f19`
+   Copyright the PrimeNumberTheoremAnd contributors. Licensed under Apache-2.0.
+   Minimal transitive prerequisite subset carried via `lean/FormalMath/Zeta23/FromPNTPlus/`.
+
+3. OpenAI `math` (https://github.com/openai/math)
+   Commit: `3344da59991ed94f9ba711217b29c1d760badfa6`
+   Copyright (c) 2026 OpenAI. Licensed under Apache-2.0 (verified against upstream `LICENSE` at commit `3344da59`).
+   Relocated minimal transitive subset under `lean/OpenAI/PrimeGaps/`.
+
+4. `teorth/expdb` (https://github.com/teorth/expdb)
+   Commit: `e5010ca118ad2402771327354fff9ffb4c1e4d74`
+   Copyright (c) 2026 Expdb contributors. Licensed under Apache-2.0.
+   Relocated minimal transitive subset under `lean/FormalMath/Oscillatory/`.
+
+5. Google DeepMind `formal-papers` (https://github.com/google-deepmind/formal-papers)
+   Commit: `91adefe6461210c45db016e24d90cbff62062886`
+   Copyright (c) 2026 The PaperLib contributors. Licensed under Apache-2.0.
+   Relocated minimal transitive subset under `lean/PaperLib/NumberTheory/SmoothNumbers/`.
+
+6. `AxiomMath/RiemannJensen` (https://github.com/AxiomMath/RiemannJensen)
+   Commit: `99f4e82d63ea`
+   Copyright (c) 2026 Axiom Math, Inc. and contributors. Licensed under Apache-2.0.
+   Relocated minimal transitive file `lean/FormalMath/RiemannJensen/Analysis/ZetaBounds.lean`.

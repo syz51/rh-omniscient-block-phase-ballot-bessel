@@ -1,0 +1,13 @@
+{
+  "challenge_module": "StatementBallotSqrt2",
+  "solution_module": "SolutionBallotSqrt2",
+  "theorem_names": [
+    "BallotBessel.Paper.thm1_zero_hardgap_full_cut_sqrt2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

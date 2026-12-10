@@ -1,0 +1,16 @@
+# Formalization Modeling Choices and Departures (`DEPARTURES.md`)
+
+Every numbered flagship theorem in the manuscript (`Theorems 1.1–1.3`) is formalized end-to-end in Lean 4 (`leanprover/lean4:v4.36.0`) directly from standard Mathlib definitions (`riemannZeta`, `deriv riemannZeta`, `analyticOrderAt`, `finsum`, `ArithmeticFunction.moebius`, `MeasureTheory.integral`, `Filter.Tendsto`), using only the three standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+
+## Bucket A — Equivalent Mathlib Representation Choices
+
+The following representation choices avoid unrelated infrastructure without weakening any mathematical statement or dropping any printed bound:
+
+1. **Canonical `finsum` + `analyticOrderAt` zero sums:** Rather than introducing an abstract custom `ZeroSequence` structure, all zero sets, multiplicity-weighted zero counts, and discrete Gonek–Hejhal moments on the user-facing statement surface (`StatementBallotSqrt2.lean`, `StatementStackR.lean`, `Headline.lean`) are written directly using `finsum` and `(analyticOrderAt riemannZeta ρ).toNat`. Private bridges inside `Solution*.lean` convert to finite `Finset` sums via Mathlib's `finsum_mem_eq_finite_toFinset_sum` using the finiteness of critical-strip zeros in bounded vertical strips.
+2. **Continuous vs. discrete Brownian / Bessel formulation in Table B.1:** The Ballot / Williams 3D Bessel / Khas'minskii / Girsanov engine (`BallotBessel/KnownExternalInputs.lean`) formalizes both the continuous first-passage and 3D Bessel Green integrals (`MeasureTheory.integral` over `(0, L₂)` and `(0, ∞)`) and the discrete Gaussian random-walk counterparts (`stdWalkMeasure` on `Fin K → ℝ`) actually invoked in the proof of Theorem 1.1, avoiding heavy continuous-path stochastic calculus infrastructure while yielding identical quantitative constants for the dyadic scale decomposition.
+3. **Explicit `HardGap` predicate in Theorem 1.3:** Where Theorem 1.3 requires the local $\delta$-Hard-Gap hypothesis (uniform-budget $J_{-1}$ shattering, macro-separated sparse spike shattering, fixed-grid discontinuous block-phase upgrade down to $\Delta_M \gg L_2^{-1}$, and Laplace-cancelled $\exp(C\sqrt{L_2})$ bound), the predicate `BallotBessel.PaperDefs.HardGap` is stated explicitly on those exact clauses directly in terms of `(analyticOrderAt riemannZeta _).toNat = 1` and `deriv riemannZeta _ ≠ 0`, while Theorem 1.1 and the $B_{\mathrm{L}}$-bulk clause of Theorem 1.3 assume `RiemannHypothesis` alone (zero `HardGap`).
+4. **Existential large-height thresholds (`T_ε`, `T_m`, `T_star`, `X_0`):** Following standard analytic number theory conventions, effective height thresholds are stated existentially with explicit lower floors (`exp(exp(exp 3))`, `10000`, `exp(exp 2)`, `1000`, `16`) rather than computing non-optimal numerical constants; all dependencies on parameters (`c`, `ε`, `δ_gap`, `C_0`, `C_1`, `λ`) match the manuscript quantifiers verbatim.
+
+## Bucket B — Avoidable Statement Weakenings or Omitted Bounds
+
+**None (`Bucket B = 0`).** Every numbered theorem, quantifier, strict inequality, asymptotic dichotomy, and scope disclosure in the manuscript matches its Lean 4 specification 1-to-1 with zero avoidable weakenings and zero omitted Table 1 entries.

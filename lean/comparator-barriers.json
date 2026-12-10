@@ -1,0 +1,13 @@
+{
+  "challenge_module": "StatementBarriers",
+  "solution_module": "SolutionBarriers",
+  "theorem_names": [
+    "BallotBessel.Paper.thm2_positive_moment_lock_and_brw_wall"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

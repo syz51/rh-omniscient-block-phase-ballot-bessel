@@ -1,0 +1,66 @@
+name = "rh-omniscient-block-phase-ballot-bessel"
+version = "1.0.0"
+defaultTargets = [
+  "SolutionBallotSqrt2",
+  "SolutionBarriers",
+  "SolutionStackR",
+  "Headline",
+  "Solution",
+]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FormalMath"
+
+[[lean_lib]]
+name = "Foundations"
+
+[[lean_lib]]
+name = "OpenAI"
+
+[[lean_lib]]
+name = "PaperLib"
+
+[[lean_lib]]
+name = "HardGapBarrier1"
+
+[[lean_lib]]
+name = "MicroWindow"
+
+[[lean_lib]]
+name = "MultiscaleBulk"
+
+[[lean_lib]]
+name = "BallotBessel"
+
+[[lean_lib]]
+name = "StatementBallotSqrt2"
+
+[[lean_lib]]
+name = "SolutionBallotSqrt2"
+
+[[lean_lib]]
+name = "StatementBarriers"
+
+[[lean_lib]]
+name = "SolutionBarriers"
+
+[[lean_lib]]
+name = "StatementStackR"
+
+[[lean_lib]]
+name = "SolutionStackR"
+
+[[lean_lib]]
+name = "Headline"
+
+[[lean_lib]]
+name = "Solution"

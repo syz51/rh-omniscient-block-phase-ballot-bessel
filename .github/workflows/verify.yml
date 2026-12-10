@@ -1,0 +1,185 @@
+name: 5-Kernel Lean 4 & Comparator Verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/verify.yml"
+  pull_request:
+    paths:
+      - "lean/**"
+      - ".github/workflows/verify.yml"
+  workflow_dispatch:
+
+jobs:
+  verify-comparator:
+    name: "Kernels 1 & 2 — Sandboxed Comparator (${{ matrix.shard }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [ballot-sqrt2, barriers, stackr]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install bubblewrap sandbox for built-in Lean v4.36.0 lake comparator
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --ro-bind / / -- true
+
+      - name: Install Lean toolchain & official Mathlib cache ONLY (zero unsandboxed build of Solution)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "true"
+
+      - name: Run official Lean v4.36.0 sandboxed lake comparator (C++ kernel + Rust nanoda_bin)
+        run: |
+          set -euo pipefail
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          which nanoda_bin
+          (cd lean && lake comparator --config "comparator-${{ matrix.shard }}.json")
+
+      - name: Export NDJSON proof closures & SHA-256 certificate hashes for Kernels 3 & 4
+        run: |
+          set -euo pipefail
+          mkdir -p proof-exports
+          CFG="lean/comparator-${{ matrix.shard }}.json"
+          CHAL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["challenge_module"])' "$CFG")
+          SOL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["solution_module"])' "$CFG")
+          THEOREMS=$(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["theorem_names"]))' "$CFG")
+          test -f "lean/.lake/build/lib/lean/${CHAL}.olean"
+          test -f "lean/.lake/build/lib/lean/${SOL}.olean"
+          (cd lean && lake env leanexport "$CHAL" -- $THEOREMS) > "proof-exports/${CHAL}.ndjson"
+          (cd lean && lake env leanexport "$SOL" -- $THEOREMS) > "proof-exports/${SOL}.ndjson"
+          test "$(wc -l < "proof-exports/${CHAL}.ndjson")" -gt 50
+          test "$(wc -l < "proof-exports/${SOL}.ndjson")" -gt 500
+          sha256sum "proof-exports/${CHAL}.ndjson" "proof-exports/${SOL}.ndjson" | tee "proof-exports/SHA256SUMS-${{ matrix.shard }}.txt"
+
+      - name: Upload NDJSON proof export & SHA-256 certificate
+        uses: actions/upload-artifact@v7
+        with:
+          name: proof-export-ndjson-${{ matrix.shard }}
+          path: proof-exports/
+
+  verify-verified-kernels:
+    name: "Kernels 3 & 4 — Verified Checkers (${{ matrix.shard }})"
+    needs: [verify-comparator]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [ballot-sqrt2, barriers, stackr]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download sandboxed NDJSON proof exports from Comparator job
+        uses: actions/download-artifact@v7
+        with:
+          name: proof-export-ndjson-${{ matrix.shard }}
+          path: proof-exports
+
+      - name: Verify SHA-256 export certificate
+        run: sha256sum -c "proof-exports/SHA256SUMS-${{ matrix.shard }}.txt"
+
+      - name: Install Lean v4.36.0 toolchain (bundled official con-ron & con-leche binaries)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+
+      - name: Kernel 3 — Run leanprover/con-ron (--verified Aeneas-verified Rust checker)
+        run: |
+          set -euo pipefail
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          SOL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["solution_module"])' "lean/comparator-${{ matrix.shard }}.json")
+          con-ron --verified --jobs=2 "proof-exports/${SOL}.ndjson"
+
+      - name: Kernel 4 — Run leanprover/con-leche (--verified formally verified Lean checker)
+        run: |
+          set -euo pipefail
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          SOL=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["solution_module"])' "lean/comparator-${{ matrix.shard }}.json")
+          con-leche --verified --jobs=1 "proof-exports/${SOL}.ndjson"
+
+  verify-wfail-and-leanchecker:
+    name: "Strict Build, Axiom Audit & Paranoid Kernel Replay"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Strict zero-warning, zero-sorry build (lake build --wfail)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build-args: "--wfail"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "true"
+
+      - name: Strict axiom audit (Table A, Headline & Table B) + full-closure leanchecker replay
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          AXIOM_OUT="$(lake env lean VerifyAxioms.lean)"
+          printf '%s\n' "$AXIOM_OUT"
+          python3 -c '
+import re, sys
+out = sys.stdin.read()
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+decls = 0
+for m in re.finditer(r"'\''([^'\'']+)'\'' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", out, re.S):
+    decls += 1
+    if m.group(2) is not None:
+        bad = {a.strip() for a in m.group(2).split(",") if a.strip()} - allowed
+        assert not bad, f"{m.group(1)} uses disallowed axioms: {sorted(bad)}"
+assert decls == 12, f"Expected 12 audited declarations, found {decls}"
+print(f"OK: all {decls} Table-A, Headline & Table-B declarations use standard axioms only.")
+' <<< "$AXIOM_OUT"
+          ulimit -s unlimited || ulimit -s 65536 || true
+          lake env leanchecker Solution
+          lake env leanchecker-paranoid Solution
+
+  verify-lean4lean:
+    name: "Kernel 5 — Lean lean4lean --fresh (${{ matrix.module }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [SolutionBarriers, SolutionStackR, SolutionBallotSqrt2]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build target shard with official Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "true"
+
+      - name: Build target module (--wfail) and replay via digama0/lean4lean --fresh
+        run: |
+          set -euo pipefail
+          (cd lean && lake build --wfail "${{ matrix.module }}")
+          WORK_DIR="$(mktemp -d)"
+          git clone https://github.com/digama0/lean4lean.git "$WORK_DIR/lean4lean"
+          (cd "$WORK_DIR/lean4lean" && git checkout 23fd0341e823a332ce5df21a1897c8afcbf34471)
+          cp lean/lean-toolchain "$WORK_DIR/lean4lean/lean-toolchain"
+          (cd "$WORK_DIR/lean4lean" && lake build lean4lean)
+          (cd lean && lake env "$WORK_DIR/lean4lean/.lake/build/bin/lean4lean" --fresh "${{ matrix.module }}")
