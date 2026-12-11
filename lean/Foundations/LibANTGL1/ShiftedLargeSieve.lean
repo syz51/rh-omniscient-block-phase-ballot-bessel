@@ -1,4 +1,9 @@
 /-
+Copyright (c) 2026 Yizhe Sun. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
+-/
+/-
 Foundations of `Lib-ANT-GL1` (`standalone-formalization`):
 Shifted-Interval Additive & Multiplicative Large Sieves (`ShiftedLargeSieve`).
 

@@ -5,6 +5,7 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,longtable}
+\usepackage{placeins}
 \usepackage{enumitem}
 \usepackage[margin=1in]{geometry}
 \usepackage{xcolor}
@@ -852,7 +853,7 @@ The companion repository (archived at Zenodo DOI \href{https://doi.org/10.5281/z
 \begin{center}
   \url{https://github.com/syz51/rh-omniscient-block-phase-ballot-bessel}
 \end{center}
-contains a self-contained, pruned Lean~4 formalization (toolchain \code{v4.36.0}, Mathlib commit \code{fc4f59e5}, zero \code{sorry} outside proof-free specification files, zero custom axioms, and zero unproved representation departures in \code{lean/DEPARTURES.md}). Every user-facing nontrivial-zero set, multiplicity-weighted count, and discrete negative moment in \code{lean/Headline.lean} and the \code{lean/Statement*.lean} files is stated directly in canonical Mathlib primitives (\code{riemannZeta}, \code{deriv riemannZeta}, \code{analyticOrderAt}, and \code{finsum}) with no opaque wrappers, accompanied by a concrete non-vacuity witness in \code{lean/Headline.lean} instantiating Theorems~\ref{thm:ballot-sqrt2}--\ref{thm:stackr} simultaneously at $c = \frac{3}{2}$, $\varepsilon = \frac{1}{6}$, $\delta_{\mathrm{gap}} = \frac{1}{4}$, $N = 6$, $M = 10$, and $\omega_R = 16$ while preserving substantive quantitative conclusions from all three theorems.
+contains a self-contained, pruned Lean~4 formalization (toolchain \code{v4.36.0}, Mathlib commit \code{fc4f59e5}, zero \code{sorry} outside proof-free specification files, zero custom axioms, and zero unproved representation departures in \code{lean/DEPARTURES.md}). For rapid auditing, \code{lean/Headline.lean} opens with five standalone readable \code{theorem} declarations with their full Mathlib types visible inline (each proved by direct projection from Theorems~\ref{thm:ballot-sqrt2}--\ref{thm:stackr} and independently axiom-audited among the 17 declarations in \code{lean/VerifyAxioms.lean}), followed by the full Table-A comparator re-exports and a concrete non-vacuity witness instantiating Theorems~\ref{thm:ballot-sqrt2}--\ref{thm:stackr} simultaneously at $c = \frac{3}{2}$, $\varepsilon = \frac{1}{6}$, $\delta_{\mathrm{gap}} = \frac{1}{4}$, $N = 6$, $M = 10$, and $\omega_R = 16$ while preserving substantive quantitative conclusions from all three theorems. Every user-facing nontrivial-zero set, multiplicity-weighted count, and discrete negative moment in \code{lean/Headline.lean} and the \code{lean/Statement*.lean} files is stated directly in canonical Mathlib primitives (\code{riemannZeta}, \code{deriv riemannZeta}, \code{analyticOrderAt}, and \code{finsum}) with no opaque wrappers.
 
 Following the multi-kernel verification architecture used in recent large-scale formalizations, continuous integration (\code{.github/workflows/verify.yml}) checks the three disjoint Table-A comparator shards across \textbf{five independent Lean~4 kernels in three programming languages}:
 \begin{enumerate}[label=\textup{(\arabic*)}]
@@ -900,9 +901,10 @@ Table~B.6 (Prop.~\ref{prop:known-cz-harper}) & \code{known\_besicovitch\_cz\_har
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section*{Acknowledgments and Transparency Disclosure}
 
-The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline. Large-language-model agents (Gemini~4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, \LaTeX{} manuscript drafting, and isolated adversarial referee audits. The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean~4 kernels listed in Section~\ref{sec:verification}, whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/BallotBessel/PaperDefs.lean}, \code{lean/Statement*.lean}, and \code{lean/Headline.lean}).
+The author is an independent researcher who built and ran the AI-assisted research and formal-verification workflow (Gemini~4 Neon via Antigravity) and takes sole responsibility for this release and its verification pipeline. Large-language-model agents carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, \LaTeX{} manuscript drafting, and isolated adversarial referee audits. The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across five independent Lean~4 kernels in three programming languages, whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/Headline.lean} and \code{lean/Statement*.lean}).
 
 Minimal transitive Lean~4 prerequisites in \code{lean/FormalMath}, \code{lean/OpenAI}, and \code{lean/PaperLib} are redistributed under the Apache License, Version~2.0, with commit attributions in \code{lean/NOTICE} (Anthropic \emph{formal-math}, \emph{Prime\-Number\-Theorem\-And}, OpenAI \emph{math}, \emph{expdb}, Google DeepMind \emph{formal-papers}, and Axiom Math \emph{Riemann\-Jensen}).
 

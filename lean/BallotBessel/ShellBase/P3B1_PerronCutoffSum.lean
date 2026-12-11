@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 Yizhe Sun. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
 -/
 import BallotBessel.ShellBase.P3A2_PerronStepBound
 import HardGapBarrier1.ShellLowerBound.T3D_HaarFactorizationPart2

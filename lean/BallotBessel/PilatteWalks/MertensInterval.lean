@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Yizhe Sun. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-SPDX-License-Identifier: Apache-2.0
+Released under MIT license as described in the file LICENSE.
+SPDX-License-Identifier: MIT
 -/
 import FormalMath.Zeta23.FromPNTPlus.Mertens
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
