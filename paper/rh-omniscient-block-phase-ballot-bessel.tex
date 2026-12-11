@@ -61,7 +61,7 @@
 \begin{document}
 
 \begin{abstract}
-Under the Riemann Hypothesis (RH), Montgomery's pair correlation theorem constrains normalized spacings of zeros of $\zeta(s)$ only on bounded Fourier support, leaving open rigid half-integer spacings (the Alternative Hypothesis) and slowly drifting lattices studied by Baluyot. Once rigid and smoothly drifting lattices are ruled out under RH alone, a natural question arises: what is the maximum coherence length $\Delta_M$ over which piecewise-rigid spacings $\frac{1}{2}\Z + \theta_j$ can persist when phases jump discontinuously at block endpoints chosen adaptively knowing all zeros? Because an adaptive adversary places resets where $|\zeta(\frac{1}{2}+\ii t)|$ is anomalously small, bounding reset errors becomes an extreme-value problem for $-\log|\zeta(\frac{1}{2}+\ii t)|$.
+Under the Riemann Hypothesis (RH), Montgomery's pair correlation theorem constrains normalized spacings of zeros of $\zeta(s)$ only on bounded Fourier support, leaving open rigid half-integer spacings (the Alternative Hypothesis) and slowly drifting lattices studied by Baluyot. Beyond globally rigid and smoothly drifting lattices constrained under RH alone, a natural question arises: what is the maximum coherence length $\Delta_M$ over which piecewise-rigid spacings $\frac{1}{2}\Z + \theta_j$ can persist when phases jump discontinuously at block endpoints chosen adaptively knowing all zeros? Because an adaptive adversary places resets where $|\zeta(\frac{1}{2}+\ii t)|$ is anomalously small, bounding reset errors becomes an extreme-value problem for $-\log|\zeta(\frac{1}{2}+\ii t)|$.
 
 Writing $L_k = \log_k T_0$, we prove three results. First, under RH alone (no spacing or simplicity hypotheses), we close the adaptive $[0,\frac{1}{2}]$ cut Laplace obstruction and bounded-displacement safe-cut reduction down to every $\Delta_M \ge \exp(c\sqrt{L_2 L_3})$ ($c > \sqrt{2}$), via Ballot, Williams 3D Bessel, Khas'minskii, and Girsanov decompositions with Gaussian comparison and Calder\'on--Zygmund excision. Second, we prove unconditionally that $1$-scale and $k$-scale positive-moment bounds are sharply locked at $c = 2\sqrt{2}$ and branching-random-walk geodesics stall at $c = 2$. Third, pairing multi-shell Tao--Ter\"av\"ainen covariance with $\omega$-projections gives unit-circle diagonal annihilation on sparse defects, a mesoscopic valley seal, a fixed-grid upgrade down to $\Delta_M \gg L_2^{-1}$, and a Laplace-cancelled $\exp(C\sqrt{L_2})$ bound (disclosing the hard-gap hypothesis where required).
 \end{abstract}
@@ -80,9 +80,9 @@ Assume the Riemann Hypothesis (RH), so that every nontrivial zero of the Riemann
 \]
 and we write $L_2 := \log\log T_0$, $L_3 := \log L_2$, and $L_4 := \log L_3$ throughout. In his foundational work~\cite{Montgomery1973}, Montgomery evaluated the pair correlation sum of normalized zero differences $(\gamma - \gamma')/\alpha_0(T_0)$ against test functions whose Fourier transform is supported in $[-1, 1]$. Because this Fourier support is band-limited, Montgomery's theorem is consistent not only with the GUE random-matrix prediction, but also with the \emph{Alternative Hypothesis} (AH), which posits that normalized differences between nontrivial zeros lie asymptotically in the half-integer lattice $\frac{1}{2}\Z$ (see Farmer--Gonek--Lee~\cite{FarmerGonekLee2014} and the comprehensive recent treatment by Baluyot--Goldston--Suriajaya--Turnage-Butterbaugh~\cite{BGSTB2024,BGSTB2025}).
 
-To probe the flexibility of half-integer spacing models compatible with Montgomery's band-limited theorem, Baluyot~\cite{Baluyot2016} introduced \emph{slowly drifting} half-integer lattices in which the unfolded zero counting function obeys $\bar{N}(\gamma_n) \equiv \theta(\gamma_n) \pmod{\frac{1}{2}}$ for a slowly varying phase function $\theta(t)$. In a companion manuscript in preparation~\cite{Sun2026RigidSmoothAH}, both globally rigid AH and smoothly drifting Baluyot lattices (together with non-isolated high-density zero clumps) are ruled out under RH alone, with no additional spacing or simplicity hypotheses, by pairing Cauchy--Pompeiu boundary identities against unconditional two-point M\"obius shell lower bounds.
+To probe the flexibility of half-integer spacing models compatible with Montgomery's band-limited theorem, Baluyot~\cite{Baluyot2016} introduced \emph{slowly drifting} half-integer lattices in which the unfolded zero counting function obeys $\bar{N}(\gamma_n) \equiv \theta(\gamma_n) \pmod{\frac{1}{2}}$ for a slowly varying phase function $\theta(t)$. In the companion preprint~\cite{Sun2026RigidSmoothAH}, globally rigid zero-hard-gap AH lattices are refuted under RH alone \emph{Chowla-free} (via Mirsky squarefree parity against a narrow-band Toeplitz UV ceiling), while smoothly drifting and Gevrey lattices (together with non-isolated high-density zero clumps) are controlled via perforated-box and strip shell-energy closures pairing Cauchy--Pompeiu boundary identities against unconditional Tao--Ter\"av\"ainen shell covariance.
 
-Once rigid and smoothly drifting half-integer zero lattices are eliminated, a sharp quantitative question immediately presents itself:
+Moving beyond rigid and smoothly drifting half-integer zero lattices, a sharp quantitative question immediately presents itself:
 \begin{quote}
 \itshape
 How long can local half-integer spacing $\frac{1}{2}\Z + \theta_j$ persist on an interval before the zeros of $\zeta(s)$ are forced to break phase, if the phase $\theta_j$ is allowed to jump discontinuously at block endpoints---even when an adversary chooses the jump locations \emph{adaptively} with full knowledge of all zeros?
@@ -366,7 +366,7 @@ Theorem~\ref{thm:stackr} & Uncond.\ (identities, $\ACUE$, valley seal, $\mathcal
 \end{table}
 
 \paragraph{\textbf{Program Context.}}
-This paper forms the adaptive discontinuous-phase and probabilistic barrier installment of a modular series on negative moments and zero-spacing rigidity of $\zeta(s)$: mathematically and in its Lean~4 dependency graph, it builds directly on the hard-gap negative-moment and block-phase framework of~\cite{Sun2026HardGap}, the RH-only critical $k=\frac{1}{2}$ micro-window bounds of~\cite{Sun2026MicroWindow}, and the optimal-$\lambda$ multiscale bulk and Harper bounds of~\cite{Sun2026MultiscaleBulk}, while answering the adaptive discontinuous phase-reset follow-up to the rigid and smoothly drifting Alternative Hypothesis refutations developed in the companion manuscript~\cite{Sun2026RigidSmoothAH}.
+This paper forms the adaptive discontinuous-phase and probabilistic barrier installment of a modular series on negative moments and zero-spacing rigidity of $\zeta(s)$: mathematically and in its Lean~4 dependency graph, it builds directly on the hard-gap negative-moment and block-phase framework of~\cite{Sun2026HardGap}, the RH-only critical $k=\frac{1}{2}$ micro-window bounds of~\cite{Sun2026MicroWindow}, and the optimal-$\lambda$ multiscale bulk and Harper bounds of~\cite{Sun2026MultiscaleBulk}, while answering the adaptive discontinuous phase-reset follow-up to the rigid Alternative Hypothesis refutation and smooth-drift shell closures developed in the companion preprint~\cite{Sun2026RigidSmoothAH}.
 
 \section{Preliminaries and Formalized Classical Prerequisites}
 \label{sec:prelims}
@@ -521,12 +521,13 @@ For any $t \in B$ and $\alpha \in [0, 1/\log T_0]$, shifting horizontally from $
   \le \exp\!\bigl(C_{\mathrm{shift}} M_0 \log(M_0 + 2)\bigr)\,
       \bigl\lvert \zeta\bigl(\tfrac{1}{2} + \alpha_0(T_0) + \ii t\bigr) \bigr\rvert^{-1}.
 \]
-Multiplying by the integration length $1/\log T_0 \le \alpha_0(T_0)$ and passing to pairwise disjoint subharmonic disks of radius $\alpha_0(T_0)/2$ centered at $\frac{1}{2} + \alpha_0(T_0) + \ii t$ ($t \in B$), we apply H\"older's inequality over the disk union $U_B$ with the optimal exponent $p := 1 + u_{\mathrm{eff}}/(2 L_2) \in (1, \frac{3}{2}]$, where $u_{\mathrm{eff}} := \min(c, 2)\sqrt{L_2 L_3}$. The disk-union volume contributes $\alpha_0^{2(1 - 1/p)} \ee^{-(1 - 1/p) u_{\mathrm{eff}}}$, while the strip moment from Theorem~\ref{thm:ballot-sqrt2}(2) at horizontal abscissas $\sigma \in [\frac{1}{2}\alpha_0, \frac{3}{2}\alpha_0]$ contributes $E_{\mathrm{cont}}^{1/p} \alpha_0^{(1 - p^2)/p}$ (with $E_{\mathrm{cont}} = \exp(A_m L_3^{3/5} L_4^8)$). Using the exact algebraic identity $2(1 - 1/p) + (1 - p^2)/p = -(p - 1)^2/p$, we have $\alpha_0^{-(p-1)^2/p} \le (\log T_0)^{(p-1)^2/p} = \ee^{((p-1)^2/p) L_2}$, and hence
+Multiplying by the integration length $1/\log T_0 \le \alpha_0(T_0)$ and passing to pairwise disjoint subharmonic disks of radius $\alpha_0(T_0)/2$ centered at $\frac{1}{2} + \alpha_0(T_0) + \ii t$ ($t \in B$), we apply H\"older's inequality over the disk union $U_B$ with the optimal exponent $p := 1 + u_{\mathrm{eff}}/(2 L_2) \in (1, \frac{3}{2}]$, where $u_{\mathrm{eff}} := \min(c, 2)\sqrt{L_2 L_3}$. The disk-union volume contributes $\alpha_0^{2(1 - 1/p)} \ee^{-(1 - 1/p) u_{\mathrm{eff}}}$, while the strip moment from Theorem~\ref{thm:ballot-sqrt2}(2) at horizontal abscissas $\sigma \in [\frac{1}{2}\alpha_0, \frac{3}{2}\alpha_0]$ contributes $E_{\mathrm{cont}}^{1/p} \alpha_0^{(1 - p^2)/p}$ (with $E_{\mathrm{cont}} = \exp(A_m L_3^{3/5} L_4^8)$). Using the exact algebraic identity $2(1 - 1/p) + (1 - p^2)/p = -(p - 1)^2/p$, we have $\alpha_0^{-(p-1)^2/p} \le (\log T_0)^{(p-1)^2/p} = \ee^{((p-1)^2/p) L_2}$, and hence for $T_0$ sufficiently large,
 \[
   -(1 - 1/p) u_{\mathrm{eff}} + \frac{(p - 1)^2}{p} L_2
   = -\frac{u_{\mathrm{eff}}^2}{4 p L_2}
-  \le -\frac{1}{2} L_3.
+  \le -\frac{1}{2} L_3 + L_3^{3/5} L_4^8
 \]
+(using $u_{\mathrm{eff}} \ge \sqrt{2 L_2 L_3}$ and $1/p \ge 1 - u_{\mathrm{eff}}/(2 L_2)$, so the $+L_3^{3/5} L_4^8$ term absorbs the $c$-dependence uniformly across $c > \sqrt{2}$, matching \code{lean/BallotBessel/ZeroCutBridge/SubMicroEnergy.lean}; for fixed $c > \sqrt{2}$ and $T_0$ sufficiently large, $-\frac{u_{\mathrm{eff}}^2}{4 p L_2} \le -\frac{1}{2} L_3$ also holds directly).
 Combining the factors yields
 \[
   \frac{1}{T_0} \sum_{t \in B} \mathcal{L}_{\mathrm{sub}}(t)^2
@@ -847,7 +848,7 @@ $\log_{10}(\exp(c\sqrt{L_2 L_3}))$ & $L_2 = 10^4$, $c \in \{4, 2\sqrt{2}, 2, \sq
 \subsection{End-to-End Lean~4 Formalization and Five-Kernel Audit}
 \label{subsec:lean-audit}
 
-The companion repository
+The companion repository (archived at Zenodo DOI \href{https://doi.org/10.5281/zenodo.25076608}{\texttt{10.5281/zenodo.25076608}})
 \begin{center}
   \url{https://github.com/syz51/rh-omniscient-block-phase-ballot-bessel}
 \end{center}

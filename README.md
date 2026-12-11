@@ -10,7 +10,7 @@ This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 form
 
 ## Mathematical Overview
 
-Under the Riemann Hypothesis (RH), Montgomery's pair correlation theorem constrains normalized spacings of zeros of $\zeta(s)$ only for test functions supported in $[-1, 1]$, leaving open both the rigid **Alternative Hypothesis** (normalized spacings lying in $\frac{1}{2}\mathbb{Z}$) and Baluyot's smoothly drifting half-integer lattices. Once rigid and smoothly drifting lattices are ruled out under RH alone (in a companion manuscript in preparation), a natural quantitative question emerges:
+Under the Riemann Hypothesis (RH), Montgomery's pair correlation theorem constrains normalized spacings of zeros of $\zeta(s)$ only for test functions supported in $[-1, 1]$, leaving open both the rigid **Alternative Hypothesis** (normalized spacings lying in $\frac{1}{2}\mathbb{Z}$) and Baluyot's smoothly drifting half-integer lattices. Once globally rigid Alternative-Hypothesis zero lattices are refuted Chowla-free and smoothly drifting / Gevrey lattices are constrained by perforated-box and strip shell-energy closures under RH alone ([Zenodo `10.5281/zenodo.25079658`](https://doi.org/10.5281/zenodo.25079658)), a natural quantitative question emerges:
 
 > **How long can local half-integer spacing $\frac{1}{2}\mathbb{Z} + \theta_j$ persist before the zeros of $\zeta(s)$ must break phase, if the phase $\theta_j$ is allowed to jump discontinuously at block endpoints — even when those endpoints are chosen adaptively with full knowledge of all zeros?**
 
@@ -44,10 +44,10 @@ All clauses requiring the local $\delta$-Hard-Gap spacing hypothesis are explici
 
 ## Companion Preprints in This Series
 
-- **Hard-Gap Negative Moments & Initial Block-Phase Obstruction (`v1.2.0`):** [Zenodo `10.5281/zenodo.24965521`](https://doi.org/10.5281/zenodo.24965521) · [`PALOMAR-2026-12-10-000026`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1)
-- **Critical $k = 1/2$ Negative Moments Under RH (`v1.2.1`):** [Zenodo `10.5281/zenodo.24990953`](https://doi.org/10.5281/zenodo.24990953) · [`PALOMAR-2026-12-09-000044`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000044&version=1)
-- **Optimal $\lambda$ Multiscale Bulk & Shaved Harper Bounds (`v3.0.0`):** [Zenodo `10.5281/zenodo.24996920`](https://doi.org/10.5281/zenodo.24996920)
-- **Rigid & Smoothly Drifting Alternative-Hypothesis Zero Lattices Under RH:** Companion manuscript in preparation.
+- **Hard-Gap Gonek–Hejhal Negative Moments, Block-Phase Adjoint Conservation, and a Conditional Spectral-Realization Obstruction:** [Zenodo `10.5281/zenodo.24965521`](https://doi.org/10.5281/zenodo.24965521) · [`PALOMAR-2026-12-10-000026`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000026&version=1)
+- **Critical $k = 1/2$ Negative Moments and Endpoint Large Deviations of $\zeta(s)$ Down to the Zero-Spacing Scale Under the Riemann Hypothesis:** [Zenodo `10.5281/zenodo.24990953`](https://doi.org/10.5281/zenodo.24990953) · [`PALOMAR-2026-12-09-000044`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000044&version=1)
+- **Optimal-λ $B_2(C_0)$ $O(T)$ Closure, Peeled Shells, Shaved $(\log C_1)^4$ Harper Bounds, and Sharpness Examples for Gonek–Hejhal Negative Moments Under the Riemann Hypothesis:** [Zenodo `10.5281/zenodo.24996920`](https://doi.org/10.5281/zenodo.24996920)
+- **Refutation of Rigid Alternative-Hypothesis Zero Lattices and Smooth-Drift Shell Closures Under the Riemann Hypothesis:** [Zenodo `10.5281/zenodo.25079658`](https://doi.org/10.5281/zenodo.25079658) · [GitHub](https://github.com/syz51/rh-zero-hardgap-alternative-hypothesis)
 
 ---
 
@@ -64,7 +64,7 @@ All clauses requiring the local $\delta$-Hard-Gap spacing hypothesis are explici
 
 ## Third-Party Licensing & Attributions
 
-Original code is licensed under MIT ([`LICENSE`](LICENSE)); the manuscript PDF/LaTeX is licensed under CC-BY-4.0. Minimal transitive Lean 4 prerequisites under `lean/FormalMath/`, `lean/OpenAI/`, and `lean/PaperLib/` are distributed under Apache-2.0 ([`lean/LICENSE-APACHE`](lean/LICENSE-APACHE), [`lean/NOTICE`](lean/NOTICE)) with full attribution to `anthropics/formal-math`, `PrimeNumberTheoremAnd`, `openai/math` (`3344da59`, Apache-2.0), `teorth/expdb`, `google-deepmind/formal-papers`, and `AxiomMath/RiemannJensen`.
+Original code is licensed under MIT ([`LICENSE`](LICENSE)); the manuscript PDF/LaTeX is licensed under CC-BY-4.0. Minimal transitive Lean 4 prerequisites under `lean/FormalMath/`, `lean/OpenAI/`, and `lean/PaperLib/` are distributed under Apache-2.0 ([`lean/LICENSE-APACHE`](lean/LICENSE-APACHE), [`lean/NOTICE`](lean/NOTICE)) with full attribution to `anthropics/formal-math`, `PrimeNumberTheoremAnd`, `openai/math` (`3344da59`, Apache-2.0), `teorth/expdb`, `google-deepmind/formal-papers`, and `AxiomMath/RiemannJensen`. Because Zenodo and Citation File Format schemas accept only a single top-level SPDX identifier, `.zenodo.json` and `CITATION.cff` declare `MIT`, while [`LICENSE`](LICENSE) records this composite MIT (code) / CC-BY-4.0 (manuscript) / Apache-2.0 (`lean/NOTICE` third-party modules) split.
 
 ## Acknowledgments and Transparency Disclosure
 
