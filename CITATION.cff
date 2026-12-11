@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-6505-5461"
     email: "syzroy@gmail.com"
 repository-code: "https://github.com/syz51/rh-omniscient-block-phase-ballot-bessel"
+doi: "10.5281/zenodo.25076608"
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-11"
