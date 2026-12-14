@@ -54,7 +54,7 @@
 
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
-\date{December 11, 2026}
+\date{December 15, 2026}
 
 \subjclass[2020]{Primary 11M26; Secondary 11M06, 60J65, 60G50, 68V20}
 \keywords{Riemann zeta function, Alternative Hypothesis, log-correlated Gaussian fields, branching random walk, Williams 3D Bessel decomposition, Khas'minskii lemma, Lean 4}
@@ -110,7 +110,7 @@ In the companion preprint~\cite{Sun2026HardGap}, assuming a local $\delta$-Hard-
   \item \textbf{The Branching-Random-Walk Geodesic Wall $2$:} Even after accounting for multiscale tree correlations, the noiseless branching-random-walk geodesic profile attains energy scaling $L_2^{1 - c^2/4} / \log L_2$, diverging for every $0 < c < 2$ and vanishing for every $c > 2$.
 \end{enumerate}
 
-To break past \emph{both} $2\sqrt{2}$ and $2$ down to $\sqrt{2}$, one must control the \emph{entire path} $s \mapsto X_s(t) - s$ conditioned on reaching its maximum $M_b \in [y, y+1)$ at a first-hitting scale $k_*$: before $k_*$, the path behaves like a 3D Bessel bridge (Williams~\cite{Williams1974}), while after $k_*$ it stays below the barrier $M_b + 1$ with exponentially decaying occupation time in every strip $[-m, 1]$ (Khas'minskii~\cite{Khasminskii1959}) and last-exit drift cancelled by Girsanov's change of measure~\cite{Girsanov1960}. This forces the effective integral width $W_b = L_b / \ee^{M_b}$ to remain $O(1)$ in $L^2$ rather than $O(L_2 / y)$ as on the geodesic, shaving the critical exponent cleanly from $4 \to 2\sqrt{2} \to 2 \to \sqrt{2}$---and doing so under \emph{RH alone}, with zero spacing or simplicity assumptions, by combining Calderón--Zygmund high-density box excision with a bounded-displacement safe-cut reduction.
+To break past \emph{both} $2\sqrt{2}$ and $2$ down to $\sqrt{2}$, one must control the \emph{entire path} $s \mapsto X_s(t) - s$ conditioned on reaching its maximum $M_b \in [y, y+1)$ at a first-hitting scale $k_*$: before $k_*$, the path behaves like a 3D Bessel bridge (Williams~\cite{Williams1974}), while after $k_*$ it stays below the barrier $M_b + 1$ with exponentially decaying occupation time in every strip $[-m, 1]$ (Khas'minskii~\cite{Khasminskii1959}) and last-exit drift cancelled by Girsanov's change of measure~\cite{Girsanov1960}. This forces the effective integral width $W_b = L_b / \ee^{M_b}$ to remain $O(1)$ in $L^2$ rather than $O(L_2 / y)$ as on the geodesic, shaving the critical exponent cleanly from $4 \to 2\sqrt{2} \to 2 \to \sqrt{2}$---and doing so under \emph{RH alone}, with zero spacing or simplicity assumptions, by combining Calder\'on--Zygmund high-density box excision with a bounded-displacement safe-cut reduction.
 
 \subsection{Statements of the Main Theorems}
 \label{subsec:main-theorems}
@@ -190,7 +190,7 @@ Assume the Riemann Hypothesis (with no zero-spacing or simplicity hypotheses). L
   \end{enumerate}
 
   \item \textbf{Continuous-abscissa top-sliver $s$-moment bound.}
-  There exist $A_m > 0$ and $T_m \ge 10^4$ such that for all $T_0 \ge T_m$, all $s \in [L_2 - 11 L_3, L_2]$, and all $p \in [1, \frac{3}{2}]$, letting $\mathcal{G}(T_0)$ denote the set of $t \in [T_0, 2T_0]$ satisfying $\sum_{\rho \in \mathcal{Z}(t-R, t+R)} m(\rho) \le 2 M_0(T_0) (R/\alpha_0(T_0))$ for all $R \in [\alpha_0(T_0), 3T_0]$,
+  There exist $A_m > 0$ and $T_m \ge 10^4$ such that for all $T_0 \ge T_m$, all $s \in [L_2 - 11 L_3, L_2]$, and all $p \in [1, \frac{3}{2}]$, letting $\mathcal{G}(T_0)$ denote the measurable set of $t \in [T_0, 2T_0]$ satisfying $\sum_{\rho \in \mathcal{Z}(t-R, t+R)} m(\rho) \le 2 M_0(T_0) (R/\alpha_0(T_0))$ for all $R \in [\alpha_0(T_0), 3T_0]$,
   \[
     \int_{\mathcal{G}(T_0)} \bigl\lvert \zeta\bigl(\tfrac{1}{2} + \ee^{-s} + \ii t\bigr) \bigr\rvert^{-2p}\,\dd t
     \le \exp\!\bigl(A_m L_3^{3/5} L_4^8\bigr)\, T_0\, \ee^{p^2 s}.
@@ -451,7 +451,7 @@ Moreover, the peer-reviewed theorem of Tao~\cite{Tao2016} supplies the same shel
 
 \begin{proposition}[Known; Besicovitch, Carneiro--Chandee--Milinovich~\cite{CarneiroChandeeMilinovich2013}, Harper~\cite{Harper2013}, Arguin--Belius--Harper~\cite{ArguinBeliusHarper2017}; formalized for completeness]
 \label{prop:known-cz-harper}
-The following results hold and are formalized in \code{lean/BallotBessel/KnownExternalInputs.lean}:
+The following results hold and are formalized in \code{lean/BallotBessel/KnownExternalInputs.lean} (with the Hard-Gap horizontal $L^2$ bound in~\textup{(iii)} formalized in \code{lean/BallotBessel/ShellBase/Main.lean}):
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item \emph{1D Besicovitch and Calder\'on--Zygmund nudge-merge cover (unconditional):} Any finite collection of closed intervals admits a subcover with pointwise multiplicity $\le 2$. Given any finite weighted zero set $(Z, m)$ with $m(\gamma) \ge 1$ and $T > 2\pi, M_0 > 0$, the Calder\'on--Zygmund superlevel set $\mathcal{U}_{\mathrm{CZ}}(M_0) = \bigcup\{(a,b) : b-a \ge \alpha_0(T),\, \mu(a,b) > M_0 W_T(a,b)\}$ is covered by pairwise-separated open boxes $(I_1, I_2)$ of unfolded width $\ge 1$, total width at most $3$ times that of the raw connected components, density $\ge M_0/6$, endpoint zero-separation $\ge \pi/((M_0+1)L_T)$, boundary density $\le 2M_0$, and bounded local density $\le M_0$ outside the boxes.
   \item \emph{Short-interval zero count under RH~\cite{CarneiroChandeeMilinovich2013}:} There exist $T_0 \ge 10^3$ and $C_{\mathrm{CCM}} > 0$ such that under RH, for all $T \ge T_0$, $t \in [T/2, 3T]$, and $h \in [0, 1]$,
@@ -464,7 +464,7 @@ The following results hold and are formalized in \code{lean/BallotBessel/KnownEx
     \sum_{\rho \in \mathcal{Z}(T, 2T) \cap B_{\mathrm{L}}(T; C_0, C_1)} m(\rho)\,|\zeta'(\rho)|^{-2k}
     \le C_0^k \exp\!\bigl(A_{\mathrm{Har}} C_1^{2k} (\log C_1)^8\bigr)\, T\, L_T(T)^{(k-1)^2}.
   \]
-  Under RH and $\mathrm{HardGap}(\delta_{\mathrm{gap}}, T_0)$, $J_{-k}(T_0) \le C_{\mathrm{unif}} T_0 (\log T_0)^{(k-1)^2}$ uniformly for $k \in [1, 2]$.
+  Defining the general discrete negative moment $J_{-k}(T_0) := \sum_{\rho \in \mathcal{Z}(T_0, 2T_0)} m(\rho)\,|\zeta'(\rho)|^{-2k}$ ($k > 0$), for each $\delta_{\mathrm{gap}} \in (0, \frac{1}{2}]$ there exist constants $C_{\mathrm{unif}} = C_{\mathrm{unif}}(\delta_{\mathrm{gap}}) > 0$, $C_\delta = C_\delta(\delta_{\mathrm{gap}}) > 0$, and an absolute threshold $T_{\mathrm{Har}} \ge \ee^{10}$ such that under RH and $\mathrm{HardGap}(\delta_{\mathrm{gap}}, T_0)$ for all $T_0 \ge T_{\mathrm{Har}}$, one has both the uniform discrete bound $J_{-k}(T_0) \le C_{\mathrm{unif}} T_0 (\log T_0)^{(k-1)^2}$ for all $k \in [1, 2]$ and the horizontal $L^2$ negative-moment bound $\frac{1}{T_0}\int_{T_0}^{2T_0} |\zeta(\frac{1}{2} + \alpha + \ii t)|^{-2}\,\dd t \le C_\delta / \alpha$ for all $\alpha \in (0, \frac{1}{2}]$ (see~\cite{Sun2026HardGap}).
   \item \emph{Multivariate characteristic-function-to-Gaussian smoothed transfer (unconditional~\cite{ArguinBeliusHarper2017}):} If the characteristic function of a $K$-tuple of real prime shell polynomials $P(t) = (P_1(t), \dots, P_K(t))$ on $[T, 2T]$ matches $\exp(-\frac{1}{2}\sum_{r=1}^K v_r \xi_r^2)$ within $E_{\mathrm{cf}}$ on the Euclidean ball $\|\xi\|_2 \le R$, then for every nonnegative integrable $g : \R^K \to \R$ and smoothing width $\sigma > 0$, the Gaussian-smoothed expectation $g_\sigma = g * \mathcal{N}(0, \sigma^2 I_K)$ satisfies
   \[
     \left\lvert \frac{1}{T}\int_T^{2T} g_\sigma(P(t))\,\dd t - \E[g_\sigma(Z)] \right\rvert
@@ -483,23 +483,53 @@ To bound the full-to-zero cut Laplace integral $\mathcal{L}_0(\omega_R; t)$ of~\
   \item the \emph{sub-microscopic sliver} $\alpha \in [0, 1/\log T_0]$ (below the mean zero spacing scale), controlled by a horizontal Hadamard wall-shift bound using zero separation $|u - \ImPart\rho| \ge \pi/((M_0+1)L_T)$ and bounded local density;
   \item the \emph{top sliver} $s = \log(1/\alpha) \in [L_2 - 11 L_3, L_2]$ (between $1/\log T_0$ and $L_2^{11}/\log T_0$), where prime-sum cutoffs would exceed $T_0^{L_2^{-10}}$; here we prove Theorem~\ref{thm:ballot-sqrt2}(2) by combining the Calder\'on--Zygmund threshold $M_0 = L_3^{1/5}$ with uniform growing-parameter Harper moments;
   \item the \emph{bottom sliver} $s \in [0, 2 L_3]$ ($\alpha \ge L_2^{-2}$), where short-scale $L^{2p}$ moments and H\"older's inequality decay faster than any $\exp(c\sqrt{L_2 L_3})$;
-  \item the \emph{critical middle band} $s \in [2 L_3, L_2 - 11 L_3]$, where the prime-sum approximation has negligible error $O(L_2^{-11})$ under RH alone, Montgomery--Vaughan moments match independent Gaussians to degree $100 L_2^2 \ll L_2^{10}$, and the Ballot / Williams 3D Bessel / Khas'minskii / Girsanov path decomposition of Proposition~\ref{prop:known-ballot} closes the cut energy for every $c > \sqrt{2}$.
+  \item the \emph{critical middle band} $s \in [2 L_3, L_2 - 11 L_3]$, where the explicit-formula prime-sum approximation has error $C_U + L_2^{-11}$ under RH alone, unit-slab Good/Bad excision isolates the drifted prime walk, weighted Montgomery--Vaughan moments match independent Gaussians on a box-truncated, $\sigma$-smoothed functional up to degree $2q + 2R_{\mathrm{low}} + 2 = O(K^3)$ (with $K \le L_2$), and the Ballot / Williams 3D Bessel / Khas'minskii / Girsanov path decomposition of Proposition~\ref{prop:known-ballot} closes the cut energy for every $c > \sqrt{2}$.
 \end{enumerate}
 Finally, to handle \emph{arbitrary} $\Delta_M$-separated cuts $B \subset [T_0, 2T_0]$ that may land inside high-density Calder\'on--Zygmund boxes, we construct an explicit bounded-displacement map $\mathrm{safeCut}$ snapping interior cuts to safe box endpoints and nudging exterior cuts out of tiny zero neighborhoods.
 
 \subsection{Why Naive Choices Fail: Choosing \texorpdfstring{$M_0 = L_3^{1/5}$}{M0 = L3 to the 1/5} and \texorpdfstring{$L_2' = L_2 - 11 L_3$}{L2' = L2 - 11 L3}}
 \label{subsec:no-rabbits-thm1}
 
-Two parameter choices in Theorem~\ref{thm:ballot-sqrt2} deserve explicit motivation before the technical estimates. First, why excise the top sliver $[L_2 - 11 L_3, L_2]$ instead of running the Gaussian comparison all the way to $s = L_2$? In the explicit formula for $-\log|\zeta(\frac{1}{2}+\ee^{-s}+\ii t)|$, the prime-sum cutoff needed for $o(1)$ truncation error is $\log x_s \asymp \ee^s (L_2 - s + 1)$. Once $s > L_2 - 11 L_3$, $\log x_s$ exceeds $L_2^{-10}\log T_0$, which breaks the high-degree Montgomery--Vaughan orthogonality condition $x_s^{100 L_2^2} \ll T_0$. Stopping the middle band at $L_2' := L_2 - 11 L_3$ ensures $\log x_s \le 23 L_3 L_2^{-11} \log T_0 \ll L_2^{-10} \log T_0$, leaving a $100 L_2^2$-th moment margin with room to spare while shrinking the top sliver to width $11 L_3$.
+Two parameter choices in Theorem~\ref{thm:ballot-sqrt2} deserve explicit motivation before the technical estimates. First, why excise the top sliver $[L_2 - 11 L_3, L_2]$ instead of running the Gaussian comparison all the way to $s = L_2$? On $[2L_3, L_2']$ with $L_2' := L_2 - 11 L_3$, we discretize the scale interval into $K := \lceil L_2' \rceil - \lfloor 2 L_3 \rfloor \le L_2$ unit shells with largest shell prime $B_{\mathrm{nat}} := \lfloor \exp(\exp(\lceil L_2' \rceil)) \rfloor$ and explicit-formula cutoff $\log x_s := 2 \ee^s (L_2 - s + 1)$. In Section~\ref{subsec:middle-band-ballot}, to guarantee finite $L^1$ norm and exponentially negligible smoothing/Taylor errors on the $K$-dimensional last-exit functional, we truncate each shell increment at $|Z_r| \le B_{\mathrm{box}} := 100 K + 200$ and the walk maximum at $M_K \le B_{\max} := 100 K^{3/2} + 200$, smooth at width $\sigma := 10/\sqrt{K}$, cut the frequency ball at radius $R_f := 10 K^{5/4}$ (so $\sigma^2 R_f^2 / 4 = 2500 K^{3/2} \gg 2 B_{\max} + K\log K$), expand the characteristic function to Taylor degree $q := \lfloor 1000 K^3 \rfloor$, and expand the low-prime exponential to degree $R_{\mathrm{low}} := \lfloor 1000 K^2 \rfloor$. The weighted Montgomery--Vaughan orthogonality step therefore requires total prime-product degree $2q + 2R_{\mathrm{low}} + 2 = O(K^3)$. Stopping the middle band at $L_2' = L_2 - 11 L_3$ ensures $\log x_s \le 23 L_3 L_2^{-11} \log T_0$ and $\log B_{\mathrm{nat}} \le \ee L_2^{-11} \log T_0$, whence
+\[
+  B_{\mathrm{nat}}^{2q + 2R_{\mathrm{low}} + 2}
+  \le x_{L_2'}^{2q + 2R_{\mathrm{low}} + 2}
+  \le T_0^{O(L_3 L_2^{-8})} \ll T_0,
+\]
+easily fitting the Montgomery--Vaughan orthogonality budget while shrinking the top sliver to width $11 L_3$.
 
 Second, why set the Calder\'on--Zygmund density threshold to $M_0(T_0) = L_3^{1/5}$ rather than a constant $M_0 = O(1)$ or a power of $L_2$? A constant $M_0$ cannot absorb logarithmic local-density fluctuations without losing a positive fraction of $[T_0, 2T_0]$, whereas a large $M_0$ inflates the Harper prefactor $\exp(A_{\mathrm{Har}} M_0^{2p} (\log M_0)^8)$ in Proposition~\ref{prop:known-cz-harper}(iii). At $p \le \frac{3}{2}$, choosing $M_0 = L_3^{1/5}$ makes $M_0^{2p} (\log M_0)^8 \le L_3^{3/5} L_4^8 = o(L_3)$, which is strictly sublinear in $L_3$ and therefore absorbed effortlessly by the top-sliver H\"older decay $\exp(-\frac{1}{2} L_3)$ while keeping every high-density box of physical width $O(1/(M_0 L_2)) = o(1)$.
 
 \subsection{Continuous-Abscissa Top-Sliver \texorpdfstring{$s$}{s}-Moment Bound (Proof of \texorpdfstring{Theorem~\ref{thm:ballot-sqrt2}(2)}{Theorem 1.1(2)})}
 \label{subsec:top-sliver-moment}
 
-Fix $T_0 \ge T_m$, $s \in [L_2 - 11 L_3, L_2]$, and $p \in [1, \frac{3}{2}]$, and let $\sigma := \frac{1}{2} + \ee^{-s}$. On the bounded-local-density slice $\mathcal{G}(T_0) \subset [T_0, 2T_0]$, every $t \in \mathcal{G}(T_0)$ obeys $\sum_{\rho \in \mathcal{Z}(t-R, t+R)} m(\rho) \le 2 M_0(T_0)(R/\alpha_0(T_0))$ for all $R \in [\alpha_0(T_0), 3T_0]$.
+We establish a general continuous-abscissa negative-moment bound that covers not only the slice $\mathcal{G}(T_0)$ of Theorem~\ref{thm:ballot-sqrt2}(2) but also the subharmonic-disk projections $U_B \subseteq [T_0 - 1, 2T_0 + 1]$ and abscissas down to $\sigma = \frac{1}{2\log T_0}$ needed in Section~\ref{subsec:sub-micro-and-top}. Specifically, under RH there exist absolute constants $A_m > 0$ and $T_m \ge 10^4$ such that for every $T_0 \ge T_m$, every $p \in [1, \frac{3}{2}]$, every continuous abscissa $\sigma \in [\frac{1}{2\log T_0}, \frac{1}{2}]$, and every measurable set $U \subseteq [T_0 - 1, 2T_0 + 1]$ whose elements $u \in U$ satisfy the $\sigma$-scale zero-count bound
+\begin{equation}
+  \label{eq:sigma-scale-zero-count}
+  \sum_{\rho \in \mathcal{Z}(u - x\sigma,\, u + x\sigma)} m(\rho)
+  \le K_{\max}\,\max(1, x)
+  \qquad \Bigl(0 < x \le \frac{2T_0 + 3}{\sigma},\quad K_{\max} := 80 M_0(T_0)\,\frac{\sigma}{\alpha_0(T_0)}\Bigr),
+\end{equation}
+one has
+\begin{equation}
+  \label{eq:general-sigma-moment}
+  \int_U \bigl\lvert \zeta\bigl(\tfrac{1}{2} + \sigma + \ii u\bigr) \bigr\rvert^{-2p}\,\dd u
+  \le \exp\!\bigl(A_m L_3^{3/5} L_4^8\bigr)\, T_0\, \sigma^{-p^2}.
+\end{equation}
 
-By the explicit Hadamard-to-prime-sum upper bound under RH (as in~\cite{Sun2026MicroWindow,Sun2026MultiscaleBulk}), for any cutoff $x \le T_0$, $-\log|\zeta(\sigma + \ii t)|$ is bounded above by the real part of the prime Dirichlet polynomial $P_x(\sigma + \ii t)$ plus a zero-tail error controlled by the local zero density around $t$ at scale $\ee^{-s}$. Because $t \in \mathcal{G}(T_0)$ has bounded local density at parameter $2 M_0(T_0)$ on all scales $R \ge \alpha_0(T_0)$, and $\ee^{-s} \ge 1/\log T_0 = \alpha_0(T_0)/(2\pi)$, the zero-tail contribution is bounded deterministically by $O(M_0(T_0))$ plus a shifted prime-sum tail. Applying Harper's multiscale splitting (Proposition~\ref{prop:known-cz-harper}(iii) adapted to continuous horizontal abscissa $\sigma = \frac{1}{2} + \ee^{-s}$ with parameter $C_1 \asymp M_0(T_0) = L_3^{1/5}$) yields
+To prove~\eqref{eq:general-sigma-moment}, fix $\lambda > 0$ and $\beta \in (0, \frac{1}{2}]$ with $\delta_r := \lambda/(\beta\log T_0) \le 1$, and set the shifted abscissa $\delta_\sigma := \sigma + \delta_r$ (so $\delta_\sigma \log(T_0^\beta) \ge \lambda$). By the Hadamard product under RH, discarding the nonpositive Stirling term $-\frac{\delta_r}{2}\log\frac{u}{2\pi} \le 0$ and bounding the Stirling remainder $O(\delta_r/u^2)$ and the far-zero tail $|\gamma - u| > 2T_0 + 3$ by $O(1)$, the horizontal log-ratio $\log(|\zeta(\frac{1}{2} + \delta_\sigma + \ii u)| / |\zeta(\frac{1}{2} + \sigma + \ii u)|)$ is bounded above by the near-zero sum over $|\gamma - u| \le 2T_0 + 3$ of the nonincreasing shift kernel $\phi_{\delta_r/\sigma}((\gamma - u)/\sigma) := \frac{1}{2}\log\frac{(\sigma+\delta_r)^2 + (\gamma - u)^2}{\sigma^2 + (\gamma - u)^2}$ plus $O(1)$. Setting $R := (2T_0 + 3)/\sigma$, integrating this near-zero sum by parts (discrete Stieltjes IBP) against~\eqref{eq:sigma-scale-zero-count} yields
+\begin{align*}
+  \sum_{\rho \in \mathcal{Z}(u - R\sigma,\, u + R\sigma)} m(\rho)\,\phi_{\delta_r/\sigma}\!\left(\frac{\ImPart\rho - u}{\sigma}\right)
+  &\le \frac{K_{\max}}{2}\, C_{\mathrm{roof}}\,\frac{\delta_r}{\sigma}
+   = 40 C_{\mathrm{roof}} M_0(T_0)\,\frac{\sigma}{\alpha_0(T_0)}\,\frac{\delta_r}{\sigma} \\
+  &= \frac{40 C_{\mathrm{roof}} M_0(T_0)}{2\pi}\,\frac{L_T}{\log T_0}\,\frac{\lambda}{\beta}
+  \le \frac{C_1}{2\pi}\,\frac{\lambda}{\beta},
+\end{align*}
+where $C_1 := 40 C_{\mathrm{roof}} M_0(T_0) \asymp L_3^{1/5}$ and the exact cancellation $\frac{\sigma}{\alpha_0(T_0)} \cdot \frac{\delta_r}{\sigma} = \frac{\delta_r}{\alpha_0(T_0)}$ eliminates $\sigma$ completely! Adding the uniform RH explicit-formula upper bound at abscissa $\delta_\sigma$ and cutoff $x = T_0^\beta$ (as in~\cite{Sun2026MicroWindow,Sun2026MultiscaleBulk}) produces an optimal-$\lambda$ prime + prime-square upper bound for $-\log|\zeta(\frac{1}{2} + \sigma + \ii u)|$ with effective parameter $C_1 \asymp L_3^{1/5}$ uniformly across $\sigma \in [\frac{1}{2\log T_0}, \frac{1}{2}]$.
+
+Crucially, at a continuous horizontal abscissa $\sigma$, the $q^{-2\sigma}$ damping in the Dirichlet polynomial coefficients cuts off primes beyond $\exp(1/\sigma)$, giving prime-sum diagonal variance $\sum_{q \le T_0^\beta} |c_q(\delta_\sigma)|^2 / q \le \log(1/\sigma) + O_\lambda(1)$. Feeding this pointwise upper bound and variance into Harper's growing-$C_1$ multiscale splitting (adapted from Proposition~\ref{prop:known-cz-harper}(iii) to continuous abscissa $\sigma$) yields $\exp(p^2 \log(1/\sigma)) = \sigma^{-p^2}$ directly---carrying the continuous exponent $p^2$ rather than the discrete zero-derivative exponent $(k-1)^2$, which arises only after tilting by the residue measure $|\zeta'(\rho)|^{-2}$---with prefactor $\ll \exp(O(C_1^{2p}(\log C_1)^8)) \le \exp(A_m L_3^{3/5} L_4^8)$ for $p \in [1, \frac{3}{2}]$, establishing~\eqref{eq:general-sigma-moment}.
+
+Finally, note that $\mathcal{G}(T_0)$ is measurable: by monotonicity of $R \mapsto \sum_{\rho \in \mathcal{Z}(t-R, t+R)} m(\rho)$, the defining inequality for all $R \in [\alpha_0(T_0), 3T_0]$ is equivalent to its restriction to the countable set $([\alpha_0(T_0), 3T_0] \cap \mathbb{Q}) \cup \{3T_0\}$. Furthermore, for any $t \in \mathcal{G}(T_0)$, any $\sigma \in [\frac{1}{2\log T_0}, \frac{1}{2}]$, and any $u$ with $|u - t| \le \sigma$, we have $\sigma \ge \frac{1}{2\log T_0} \sim \frac{\alpha_0(T_0)}{4\pi}$ and the interval $(u - x\sigma, u + x\sigma]$ lies inside $(t - R, t + R]$ with $R = \max(\alpha_0(T_0), (x+1)\sigma)$, which directly transfers the bounded-local-density bound at $t$ to~\eqref{eq:sigma-scale-zero-count} at $u$. Specializing~\eqref{eq:general-sigma-moment} to $U = \mathcal{G}(T_0)$ (taking $u = t$) and $\sigma = \ee^{-s} \in [\frac{1}{\log T_0}, \frac{1}{2}]$ (noting $\frac{1}{\log T_0} \sim \frac{\alpha_0(T_0)}{2\pi}$) immediately yields
 \[
   \int_{\mathcal{G}(T_0)} \bigl\lvert \zeta\bigl(\tfrac{1}{2} + \ee^{-s} + \ii t\bigr) \bigr\rvert^{-2p}\,\dd t
   \le \exp\!\bigl(A_m L_3^{3/5} L_4^8\bigr)\, T_0\, \ee^{p^2 s},
@@ -509,20 +539,20 @@ uniformly across $s \in [L_2 - 11 L_3, L_2]$ and $p \in [1, \frac{3}{2}]$. This 
 \subsection{Sub-Microscopic \texorpdfstring{$[0, 1/\log T_0]$}{[0, 1/log T0]} Segment and Top-Sliver Cut Energy}
 \label{subsec:sub-micro-and-top}
 
-Suppose $B \subset [T_0, 2T_0]$ is $\Delta_M$-separated with $\Delta_M \ge \exp(c\sqrt{L_2 L_3})$ and every $t \in B$ obeys both $t \in \mathcal{G}(T_0)$ and the zero-separation lower bound $|t - \ImPart\rho| \ge \pi / ((M_0 + 1)L_T)$ for all $\rho \in \mathcal{Z}(t - \alpha_0(T_0), t + \alpha_0(T_0))$. Since $\omega_R \ge 0$, $\ee^{-\omega_R \alpha / 2} \le 1$, so by Minkowski's inequality the full cut integral splits as
+Suppose $B \subset [T_0, 2T_0]$ is $\Delta_M$-separated with $\Delta_M \ge \exp(c\sqrt{L_2 L_3})$ and every $t \in B$ obeys both $t \in \mathcal{G}(T_0)$ and the zero-separation lower bound $|t - \ImPart\rho| \ge \pi / ((M_0 + 1)L_T)$ for all $\rho \in \mathcal{Z}(t - \alpha_0(T_0), t + \alpha_0(T_0))$. Since $\omega_R \ge 0$, $\ee^{-\omega_R \alpha / 2} \le 1$, so by nonnegativity and domain splitting $[0, \frac{1}{2}] \subset [0, 1/\log T_0] \cup [1/\log T_0, 1]$ the full cut integral satisfies pointwise
 \[
   \mathcal{L}_0(\omega_R; t) \le \mathcal{L}_{\mathrm{sub}}(t) + \mathcal{L}_{\mathrm{top}}(t) + \mathcal{L}_{\mathrm{mid}}(t) + \mathcal{L}_{\mathrm{bot}}(t),
 \]
-corresponding to $\alpha \in [0, 1/\log T_0]$, $s \in [L_2 - 11 L_3, L_2]$, $s \in [2L_3, L_2 - 11 L_3]$, and $s \in [0, 2L_3]$, respectively.
+corresponding to $\alpha \in [0, 1/\log T_0]$, $s \in [L_2 - 11 L_3, L_2]$, $s \in [2L_3, L_2 - 11 L_3]$, and $s \in [0, 2L_3]$, respectively; squaring via $(a+b+c+d)^2 \le 4(a^2+b^2+c^2+d^2)$ reduces the $\ell^2(B)$ sum to bounding each segment separately.
 
 \paragraph{Sub-microscopic segment $\alpha \in [0, 1/\log T_0]$.}
-For any $t \in B$ and $\alpha \in [0, 1/\log T_0]$, shifting horizontally from $\frac{1}{2} + \alpha + \ii t$ to the zero-spacing abscissa $\frac{1}{2} + \alpha_0(T_0) + \ii t$ (where $\alpha_0(T_0) = 2\pi / L_T \ge 1/\log T_0$) via the Hadamard product representation of $\zeta(s)$ compares $|\zeta(\frac{1}{2} + \alpha + \ii t)|^{-1}$ against $|\zeta(\frac{1}{2} + \alpha_0(T_0) + \ii t)|^{-1}$. Every zero $\rho = \frac{1}{2} + \ii\gamma$ contributes the ratio $\frac{\sqrt{\alpha_0^2 + (t-\gamma)^2}}{\sqrt{\alpha^2 + (t-\gamma)^2}} \le \sqrt{1 + (\alpha_0 / (t-\gamma))^2}$. For zeros inside $(t - \alpha_0, t + \alpha_0]$ (of which there are at most $2 M_0$ by bounded local density), the separation $|t - \gamma| \ge \pi/((M_0+1)L_T)$ bounds each factor by $O(M_0)$; for zeros at distance $R \ge \alpha_0$, dyadic summation against bounded local density gives $\exp(O(M_0))$. Consequently,
+For any $t \in B$ and $\alpha \in [0, 1/\log T_0]$, shifting horizontally from $\frac{1}{2} + \alpha + \ii t$ to the zero-spacing abscissa $\frac{1}{2} + \alpha_0(T_0) + \ii t$ (where $\alpha_0(T_0) = 2\pi / L_T \ge 1/\log T_0$) via the Hadamard product representation of $\zeta(s)$ compares $|\zeta(\frac{1}{2} + \alpha + \ii t)|^{-1}$ against $|\zeta(\frac{1}{2} + \alpha_0(T_0) + \ii t)|^{-1}$. In the completed-zeta ratio, Stirling's asymptotic for the Archimedean and rational factor $\Gamma(s/2)\pi^{-s/2} s(s-1)$ contributes $\exp(-\frac{\alpha_0 - \alpha}{2}\log\frac{t}{2\pi} + O(t^{-2})) = O(1)$ since $\alpha_0 - \alpha \ge 0$, while the far-zero tail over zeros outside $[T_0/2, 3T_0]$ (which all satisfy $|\gamma - t| \ge T_0/2$, and in particular include $|\gamma - t| > 3T_0$) contributes $O(1)$ by the unconditional global Riemann--von Mangoldt zero-counting bound. Every remaining zero $\rho = \frac{1}{2} + \ii\gamma$ contributes the ratio $\frac{\sqrt{\alpha_0^2 + (t-\gamma)^2}}{\sqrt{\alpha^2 + (t-\gamma)^2}} \le \sqrt{1 + (\alpha_0 / (t-\gamma))^2}$. For zeros inside $(t - \alpha_0, t + \alpha_0]$ (of which there are at most $2 M_0$ by bounded local density), the separation $|t - \gamma| \ge \pi/((M_0+1)L_T)$ bounds the product by $(3(M_0+1))^{2M_0}$; for annulus zeros in $[T_0/2, 3T_0] \setminus (t - \alpha_0, t + \alpha_0]$, Stieltjes integration by parts against bounded local density gives at most $\exp(\pi M_0)$. Consequently,
 \[
   \sup_{\alpha \in [0, 1/\log T_0]} \bigl\lvert \zeta\bigl(\tfrac{1}{2} + \alpha + \ii t\bigr) \bigr\rvert^{-1}
   \le \exp\!\bigl(C_{\mathrm{shift}} M_0 \log(M_0 + 2)\bigr)\,
       \bigl\lvert \zeta\bigl(\tfrac{1}{2} + \alpha_0(T_0) + \ii t\bigr) \bigr\rvert^{-1}.
 \]
-Multiplying by the integration length $1/\log T_0 \le \alpha_0(T_0)$ and passing to pairwise disjoint subharmonic disks of radius $\alpha_0(T_0)/2$ centered at $\frac{1}{2} + \alpha_0(T_0) + \ii t$ ($t \in B$), we apply H\"older's inequality over the disk union $U_B$ with the optimal exponent $p := 1 + u_{\mathrm{eff}}/(2 L_2) \in (1, \frac{3}{2}]$, where $u_{\mathrm{eff}} := \min(c, 2)\sqrt{L_2 L_3}$. The disk-union volume contributes $\alpha_0^{2(1 - 1/p)} \ee^{-(1 - 1/p) u_{\mathrm{eff}}}$, while the strip moment from Theorem~\ref{thm:ballot-sqrt2}(2) at horizontal abscissas $\sigma \in [\frac{1}{2}\alpha_0, \frac{3}{2}\alpha_0]$ contributes $E_{\mathrm{cont}}^{1/p} \alpha_0^{(1 - p^2)/p}$ (with $E_{\mathrm{cont}} = \exp(A_m L_3^{3/5} L_4^8)$). Using the exact algebraic identity $2(1 - 1/p) + (1 - p^2)/p = -(p - 1)^2/p$, we have $\alpha_0^{-(p-1)^2/p} \le (\log T_0)^{(p-1)^2/p} = \ee^{((p-1)^2/p) L_2}$, and hence for $T_0$ sufficiently large,
+Multiplying by the integration length $1/\log T_0 \le \alpha_0(T_0)$ and passing to pairwise disjoint subharmonic disks of radius $\alpha_0(T_0)/2$ centered at $\frac{1}{2} + \alpha_0(T_0) + \ii t$ ($t \in B$), we apply H\"older's inequality over the disk union with the optimal exponent $p := 1 + u_{\mathrm{eff}}/(2 L_2) \in (1, \frac{3}{2}]$, where $u_{\mathrm{eff}} := \min(c, 2)\sqrt{L_2 L_3}$. Every ordinate $u$ in the vertical projection $U_B := \bigcup_{t \in B} [t - \alpha_0/2, t + \alpha_0/2] \subseteq [T_0 - 1, 2T_0 + 1]$ satisfies $|u - t| \le \alpha_0/2 \le \sigma$ for some $t \in B \subset \mathcal{G}(T_0)$ and every abscissa $\sigma \in [\frac{1}{2}\alpha_0, \frac{3}{2}\alpha_0] \subseteq [\frac{1}{2\log T_0}, \frac{1}{2}]$, so~\eqref{eq:sigma-scale-zero-count} holds on $U_B$ by count transfer from $t \in \mathcal{G}(T_0)$. The disk-union volume contributes $\alpha_0^{2(1 - 1/p)} \ee^{-(1 - 1/p) u_{\mathrm{eff}}}$, while the general continuous-abscissa moment bound~\eqref{eq:general-sigma-moment} on $U_B$ across $\sigma \in [\frac{1}{2}\alpha_0, \frac{3}{2}\alpha_0]$ contributes $\ll E_{\mathrm{cont}}^{1/p} \alpha_0^{(1 - p^2)/p}$ (with $E_{\mathrm{cont}} = \exp(A_m L_3^{3/5} L_4^8)$). Using the exact algebraic identity $2(1 - 1/p) + (1 - p^2)/p = -(p - 1)^2/p$, we have $\alpha_0^{-(p-1)^2/p} \le (\log T_0)^{(p-1)^2/p} = \ee^{((p-1)^2/p) L_2}$, and hence for $T_0$ sufficiently large,
 \[
   -(1 - 1/p) u_{\mathrm{eff}} + \frac{(p - 1)^2}{p} L_2
   = -\frac{u_{\mathrm{eff}}^2}{4 p L_2}
@@ -538,68 +568,121 @@ Combining the factors yields
 as $T_0 \to \infty$ (since $M_0 \log(M_0 + 2) \ll L_3^{1/5} L_4$ and $L_3^{3/5} L_4^8 = o(L_3)$).
 
 \paragraph{Top sliver $s \in [L_2 - 11 L_3, L_2]$ and bottom sliver $s \in [0, 2L_3]$.}
-On the top sliver, Cauchy--Schwarz gives $\mathcal{L}_{\mathrm{top}}(t)^2 \le 11 L_3 \int_{L_2 - 11 L_3}^{L_2} \ee^{-2s}|\zeta(\frac{1}{2}+\ee^{-s}+\ii t)|^{-2}\,\dd s$. Passing from each cut $t \in B$ to its local subharmonic disk average of radius $\asymp \ee^{-s}$ (which are pairwise disjoint since $\Delta_M \gg 1$), applying H\"older's inequality with optimal exponent $p = 1 + u/(2 L_2) \in (1, \frac{3}{2}]$ (where $u = c\sqrt{L_2 L_3}$), and invoking Theorem~\ref{thm:ballot-sqrt2}(2) bounds the top-sliver energy by
+On the top sliver, Cauchy--Schwarz gives $\mathcal{L}_{\mathrm{top}}(t)^2 \le 11 L_3 \int_{L_2 - 11 L_3}^{L_2} \ee^{-2s}|\zeta(\frac{1}{2}+\ee^{-s}+\ii t)|^{-2}\,\dd s$. For each $s \in [L_2 - 11 L_3, L_2]$, set $\alpha := \ee^{-s} \in [\frac{1}{\log T_0}, \frac{1}{3}]$, pass from each cut $t \in B$ to its pairwise disjoint subharmonic disk of radius $\alpha/2$ centered at $\frac{1}{2} + \alpha + \ii t$, and apply H\"older's inequality with the harmonized exponent $p = 1 + u_{\mathrm{eff}}/(2 L_2) \in (1, \frac{3}{2}]$, where $u_{\mathrm{eff}} := \min(c, 2)\sqrt{L_2 L_3}$ (so $p \le \frac{3}{2}$ uniformly for all $c > \sqrt{2}$). For every $\sigma \in [\alpha/2, 3\alpha/2] \subseteq [\frac{1}{2\log T_0}, \frac{1}{2}]$ and every $u \in U_B := \bigcup_{t \in B}[t - \alpha/2, t + \alpha/2] \subseteq [T_0 - 1, 2T_0 + 1]$, we have $|u - t| \le \alpha/2 \le \sigma$ for the corresponding $t \in B \subset \mathcal{G}(T_0)$, so count transfer places $U_B$ inside the hypothesis~\eqref{eq:sigma-scale-zero-count} of the general $\sigma$-scale moment bound~\eqref{eq:general-sigma-moment}. Integrating over the strip of length $11 L_3$ then gives
 \[
   \frac{1}{T_0}\sum_{t \in B} \mathcal{L}_{\mathrm{top}}(t)^2
-  \ll L_3^2 \exp\!\Bigl((A_m + 1) L_3^{3/5} L_4^8 - \frac{u^2}{4 p L_2}\Bigr)
-  \ll L_3^2 \exp\!\Bigl((A_m + 1) L_3^{3/5} L_4^8 - \frac{c^2}{4 p} L_3\Bigr).
+  \ll L_3^2 \exp\!\Bigl((A_m + 1) L_3^{3/5} L_4^8 - \frac{u_{\mathrm{eff}}^2}{4 p L_2}\Bigr)
+  \ll L_3^2 \exp\!\Bigl((A_m + 2) L_3^{3/5} L_4^8 - \frac{1}{2} L_3\Bigr) \longrightarrow 0
 \]
-Because $c > \sqrt{2}$ implies $c^2 / (4p) > \frac{1}{2} - o(1)$ while $L_3^{3/5} L_4^8 = o(L_3)$, the top-sliver energy vanishes as $T_0 \to \infty$. On the bottom sliver $s \in [0, 2L_3]$, the maximum abscissa variance is only $2 L_3$, so H\"older's inequality with $p = \frac{3}{2}$ against $\Delta_M \ge \exp(c\sqrt{L_2 L_3})$ yields decay $\exp(-(\frac{1}{3}c\sqrt{L_2 L_3} - O(L_3))) \to 0$.
+as $T_0 \to \infty$ (since $L_3^{3/5} L_4^8 = o(L_3)$). On the bottom sliver $s \in [0, 2L_3]$ ($\alpha = \ee^{-s} \in [L_2^{-2}, 1]$), under RH alone the explicit formula with Soundararajan cutoff and Montgomery--Vaughan moments yield a two-regime large-deviation tail on $\sigma \in [\frac{1}{4} L_2^{-2}, \frac{3}{2}]$, which by layer-cake integration and dyadic tiling of $[T_0 - 1, 2T_0 + 1] \subset [T_0/2, 4T_0]$ gives the uniform fourth-moment ($p = 2$) strip bound $\frac{1}{T_0}\int_{T_0 - 1}^{2T_0 + 1} |\zeta(\frac{1}{2} + \sigma + \ii u)|^{-4}\,\dd u \le C_{\mathrm{bot}} \exp(4\cdot 10^5 L_3)$ for all $\sigma \in [\frac{1}{2} L_2^{-2}, \frac{3}{2}]$. Applying Cauchy--Schwarz in $\alpha \in [L_2^{-2}, 1]$ (length $\le 1$) to $\mathcal{L}_{\mathrm{bot}}(t) = \int_{L_2^{-2}}^{1} |\zeta(\frac{1}{2} + \alpha + \ii t)|^{-1}\,\dd\alpha$ and 2D subharmonic-disk H\"older's inequality at $p = 2$ (disk radius $\alpha/2 \le \frac{1}{2}$, keeping every disk inside $[T_0 - 1, 2T_0 + 1]$) against the pigeonhole bound $|B|/T_0 \le 1/\Delta_M + 1/T_0 \le 2\ee^{-c\sqrt{L_2 L_3}}$ and $\int_{L_2^{-2}}^1 \alpha^{-1/2}\,\dd\alpha \le 2$ gives decay $\ll \exp(2\cdot 10^5 L_3 - \frac{1}{2} c\sqrt{L_2 L_3}) \to 0$ (in fact vanishing down to $\Delta_M \ge \exp(c_b\sqrt{L_2 L_4})$ for any $c_b > 0$).
 
 \subsection{Middle Band: Ballot, Williams 3D Bessel, Khas'minskii, and Girsanov Closure}
 \label{subsec:middle-band-ballot}
 
-It remains to bound the critical middle band $s \in [2L_3, L_2']$ ($L_2' = L_2 - 11 L_3$). Discretize the scale interval into $K := \lfloor L_2' - 2L_3 \rfloor$ unit steps $s_k = 2L_3 + k$ ($0 \le k \le K$) and define the dyadic prime shells $P_k(t) := \RePart \sum_{p \in \mathcal{I}_k} c_p p^{-1/2 - \ii t}$ matching the explicit formula cutoff $\log x_s = 2\ee^s (L_2 - s + 1) \le 23 L_3 L_2^{-11} \log T_0$. Under RH alone, the explicit-formula approximation error between $X_{s_k}(t) = -\log|\zeta(\frac{1}{2}+\ee^{-s_k}+\ii t)|$ and the cumulative prime sum $\sum_{j \le k} P_j(t)$ is $O(1)$ outside an exceptional event of probability $\ll \Delta_M^{-2}$ handled by high-moment Markov bounds, while the prime-square contribution is bounded by $O(L_4)$.
+It remains to bound the critical middle band $s \in [2L_3, L_2']$ ($L_2' = L_2 - 11 L_3$). Set integer shell indices $k_0 := \lfloor 2L_3 \rfloor$, $k_1 := \lceil L_2' \rceil$, and $K := k_1 - k_0 \le L_2$ (with $K \ge \frac{9}{10} L_2$ for large $T_0$), and define the low-prime set $S_{\mathrm{low}} := \{p \le \ee^{\ee^{k_0}}\}$, the doubly-exponential prime shells $\mathcal{I}_r := \{p \text{ prime} : \ee^{\ee^{k_0+r}} < p \le \ee^{\ee^{k_0+r+1}}\}$ ($0 \le r < K$), and the smoothing width $\sigma := 10/\sqrt{K}$. Let $P_{\mathrm{low}}(t) := -\sum_{p \in S_{\mathrm{low}}} p^{-1/2}\cos(t\log p)$, define the variance-matched shell increments $Z_r(t) := \sum_{p \in \mathcal{I}_r} a_p p^{-1/2}\cos(t\log p)$ with $a_p := -\sqrt{(1 - 2\sigma^2)/\sum_{q \in \mathcal{I}_r} q^{-1}}$ (so every shell has exact variance $\frac{1}{2}\sum_{p \in \mathcal{I}_r} a_p^2 / p = \frac{1}{2} - \sigma^2$ and $|a_p + 1| \le 400/K$), and let $S_j(t) := \sum_{r=0}^{j-1} (Z_r(t) - 1)$ ($0 \le j \le K$) be the drifted prime walk with maximum $M_K(t) := \max_{0 \le j \le K} S_j(t)$.
 
-For any $t \in B$, decompose the middle-band integral according to the integer bin $M_b \in [y, y+1)$ of the path maximum $M_b := \max_{0 \le k \le K} (X_{s_k}(t) - s_k)$ and its first hitting time $k_* \in \{1, \dots, K\}$. Choose the cutoff threshold
+Partition $[2L_3, L_2']$ into unit slabs $J_j := [\max(2L_3, k_0 + j),\, \min(L_2', k_0 + j + 1)]$ ($0 \le j < K$, each of length $|J_j| \le 1$). Under RH alone, the explicit formula with cutoff $\log x_s = 2\ee^s (L_2 - s + 1) \le 23 L_3 L_2^{-11}\log T_0$ bounds $X_s(t) = -\log|\zeta(\frac{1}{2}+\ee^{-s}+\ii t)|$ on $s \in J_j$ by $P_{\mathrm{low}}(t) + \sum_{r=0}^{j-1} Z_r(t)$ plus: (i)~a prime residual $R_j(s, t)$ from primes in $(\ee^{\ee^{k_0+j}}, x_s]$ and weight mismatch $|a_p + 1| = O(1/K)$, (ii)~low prime squares $p \le L_2^{10}$ obeying the deterministic Mertens bound $\le 7(L_4 + 27)$, (iii)~high prime squares $Q_{\mathrm{hi}}(s, t)$ over $p \in (L_2^{10}, \sqrt{x_s}]$, and (iv)~an error $C_U + L_2^{-11}$. Set the residual cutoff $\lambda_R := 10^6 \sqrt{L_3}$ and split $\mathcal{L}_{\mathrm{mid}}(t) = \mathcal{L}_{\mathrm{mid}}^{\mathrm{good}}(t) + \mathcal{L}_{\mathrm{mid}}^{\mathrm{bad}}(t)$ by integrating over the slabs $J_j$ according to whether $R_j(s, t) \le \lambda_R$ and $Q_{\mathrm{hi}}(s, t) \le 1$ (good) or $R_j(s, t) > \lambda_R \vee Q_{\mathrm{hi}}(s, t) > 1$ (bad). Define also the discrete extreme-event subset
+\[
+  B_{\mathrm{ext}} := \Bigl\{t \in B : \exists r,\, |Z_r(t)| > 100 K \;\vee\; \exists j,\, \Bigl\lvert\sum_{r<j} Z_r(t)\Bigr\rvert > 100 K^{3/2} \;\vee\; |P_{\mathrm{low}}(t)| > 100 K^{3/2}\Bigr\}.
+\]
+Applying the 1D Gallagher Sobolev inequality on $1$-separated cuts together with high-moment Montgomery--Vaughan bounds gives the discrete cardinality bound $|B_{\mathrm{ext}}| / T_0 \le \exp(-100 L_2^2)$. Pairing this cardinality bound (and the analogous Sobolev tail for $R_j(s, t) > \lambda_R$ and $Q_{\mathrm{hi}}(s, t) > 1$) against the RH-only fourth-moment strip bound via 2D subharmonic-disk Cauchy--Schwarz crushes both $B_{\mathrm{ext}}$ (giving $\frac{1}{T_0}\sum_{t \in B_{\mathrm{ext}}} \mathcal{L}_{\mathrm{mid}}(t)^2 \ll \exp(-40 L_2^2)$) and the bad sliver on $B' := B \setminus B_{\mathrm{ext}}$ (giving $\frac{1}{T_0}\sum_{t \in B'} \mathcal{L}_{\mathrm{mid}}^{\mathrm{bad}}(t)^2 \le \ee^{-L_3}$). On every remaining cut $t \in B'$, integrating the pointwise slab bound over $|J_j| \le 1$ yields the deterministic good-event majorant
+\begin{equation}
+  \label{eq:mid-good-majorant}
+  \mathcal{L}_{\mathrm{mid}}^{\mathrm{good}}(t)
+  \le \ee^{C_{\mathrm{rem}}}\,\ee^{P_{\mathrm{low}}(t) - k_0} \sum_{j=0}^K \ee^{S_j(t)},
+  \qquad C_{\mathrm{rem}} := \lambda_R + 7(L_4 + 27) + C_U + 2 = O(\sqrt{L_3}).
+\end{equation}
+
+We now split $B'$ at the walk-maximum threshold
 \[
   y_0 := a\sqrt{L_2 L_3}, \qquad a := \frac{c + \sqrt{2}}{4}.
 \]
 Since $c > \sqrt{2}$, Proposition~\ref{prop:known-ballot}(v) guarantees $1/\sqrt{2} < a < c/2$.
 
 \begin{enumerate}[label=\textbf{Case \arabic*:},leftmargin=*]
-  \item \emph{Sub-threshold cuts ($M_b < y_0$).}
-  Factoring out $\ee^{M_b} \le \ee^{y_0}$ from the middle-band sum yields $\mathcal{L}_{\mathrm{mid}}(t) \le \ee^{y_0} W_b$, where $W_b := \sum_{k=0}^K \ee^{(X_{s_k}(t) - s_k) - M_b}$ is the normalized path width. Summing over at most $T_0/\Delta_M + 1$ separated cuts and using the uniform $L^2$ width bound from the Gaussian comparison below gives
-  \[
-    \frac{1}{T_0} \sum_{\substack{t \in B \\ M_b < y_0}} \mathcal{L}_{\mathrm{mid}}(t)^2
-    \ll \frac{1}{\Delta_M} \ee^{2 y_0}
-    \le \exp\!\bigl((2a - c)\sqrt{L_2 L_3}\bigr) \longrightarrow 0
-  \]
-  because $2a - c = -(c - \sqrt{2})/2 < 0$.
-
-  \item \emph{Super-threshold cuts ($M_b \ge y_0$).}
-  Here we do not restrict to $|B| \le T_0/\Delta_M$ at all; we bound the \emph{full} continuous average over $t \in [T_0, 2T_0]$ of $\mathbf{1}_{\{M(t) \ge y_0\}} \ee^{2 M(t)} W(t)^2$ (passing from separated cuts $t \in B$ to their disjoint $O(\ee^{-s_{k_*}})$-balls via subharmonicity, losing only a factor $\ee^{k_*}$ matched by the ballot scaling). For each integer level $y \ge y_0$ and hitting scale $k_* \in \{1, \dots, K\}$:
+  \item \emph{Sub-threshold cuts ($B_{c_0} := \{t \in B' : M_K(t) < y_0\}$).}
+  Rather than invoking any average Gaussian width on the adversarial discrete set $B_{c_0}$, we bound the walk sum deterministically by $\sum_{j=0}^K \ee^{S_j(t)} \le (K + 1)\ee^{y_0} \le (L_2 + 1)\ee^{y_0}$, so~\eqref{eq:mid-good-majorant} gives $\mathcal{L}_{\mathrm{mid}}^{\mathrm{good}}(t) \le \ee^{C_{\mathrm{rem}}}(L_2 + 1)\ee^{P_{\mathrm{low}}(t) - k_0 + y_0}$. Set $\varepsilon_0 := (c - 2a)/4 > 0$ and $V_0 := \varepsilon_0 \sqrt{L_2 L_3}$, and split $B_{c_0} = B_{0a} \sqcup B_{0b}$ according to $P_{\mathrm{low}}(t) \le V_0$ vs.\ $P_{\mathrm{low}}(t) > V_0$:
   \begin{itemize}
-    \item By Gallagher's mean value theorem and high-degree Montgomery--Vaughan orthogonality up to degree $100 L_2^2 \ll L_2^{10}$, the multivariate characteristic function of the prime shell increments matches independent centered Gaussians of variance $\approx \frac{1}{2}$ with error $E_{\mathrm{cf}} \ll \exp(-c_0 L_2^2)$ on the ball $\|\xi\|_2 \le R \asymp L_2$. Applying Proposition~\ref{prop:known-cz-harper}(iv) transfers the smoothed event indicator weighted by $\ee^{2y} W_b^2$ to the standard drifted Gaussian random walk $S_j(z)$ of Proposition~\ref{prop:known-ballot}.
-    \item Conditioned on $\mathrm{FirstMax}(k_*)$ and $S_{k_*} \in [y, y+1)$, the pre-maximum path $(S_{k_*} - S_{k_* - j})_{j=0}^{k_*}$ is a random walk conditioned to stay positive (Williams's 3D Bessel bridge, Proposition~\ref{prop:known-ballot}(ii)), whose squared exponential width satisfies $\E[(\sum_{j \le k_*} \ee^{S_j - S_{k_*}})^2 \mid \mathrm{FirstMax}(k_*)] \le 10^{19}$.
-    \item For the post-maximum path $(S_{k_* + j} - S_{k_*})_{j \ge 0}$ conditioned to stay $\le 1$, decomposing by the last exit time $s$ from the strip $[-m, 1]$ and combining the killed Brownian Green's function $\sup_{x \le 1}\int_{-m}^1 G_{\mathrm{kill}}(x,y)\,\dd y = 2(m+1)^2$, Khas'minskii's exponential occupation-time tail $\le 2\exp(-T/(8(m+5)^2))$, and Girsanov's exponential tilt canceling $\ee^s$ against $s^{-3/2}$ (Proposition~\ref{prop:known-ballot}(iii)--(iv)) yields the uniform full-path bound $\E[W_b^2 \mid \mathrm{FirstMax}(k_*)] \le 2(10^{19} + 13)$.
-    \item Summing over $k_* \in \{1, \dots, K\}$ using the discrete ballot density of Proposition~\ref{prop:known-ballot}(i) cancels $\ee^{2y}$ against $\ee^{-2y}$ completely:
-    \[
-      \sum_{y \ge y_0} \ee^{2y} \sum_{k_*=1}^K \ee^{k_*}\,\Prob_K\bigl(\mathrm{FirstMax}(k_*) \cap \{S_{k_*} \in [y, y+1)\}\bigr)
-      \ll \sum_{y \ge y_0} \frac{\sqrt{K}}{y}\,\ee^{-y^2 / K}
-      \ll \frac{K^{3/2}}{y_0^2}\,\ee^{-y_0^2 / K}.
-    \]
-    Substituting $K \le L_2$ and $y_0 = a\sqrt{L_2 L_3}$ gives $\ll L_3^{-1} L_2^{1/2 - a^2} \to 0$ as $L_2 \to \infty$ by Proposition~\ref{prop:known-ballot}(v) since $a > 1/\sqrt{2}$.
+    \item \emph{Subcase 1a ($P_{\mathrm{low}}(t) \le V_0$):} Dropping $-k_0 \le 0$ and applying the deterministic pigeonhole separation bound $|B_{0a}|/T_0 \le 1/\Delta_M + 1/T_0 \le 2\ee^{-c\sqrt{L_2 L_3}}$ (valid for large $T_0$ since $\Delta_M, T_0 \ge \ee^{c\sqrt{L_2 L_3}}$) yields
+    \begin{align*}
+      \frac{1}{T_0} \sum_{t \in B_{0a}} \mathcal{L}_{\mathrm{mid}}^{\mathrm{good}}(t)^2
+      &\le 2(L_2 + 1)^2 \exp\!\bigl(2 C_{\mathrm{rem}} + 2 V_0 + 2 y_0 - c\sqrt{L_2 L_3}\bigr) \\
+      &= 2(L_2 + 1)^2 \exp\!\bigl(2 C_{\mathrm{rem}} - 2\varepsilon_0\sqrt{L_2 L_3}\bigr)
+      \longrightarrow 0.
+    \end{align*}
+    \item \emph{Subcase 1b ($P_{\mathrm{low}}(t) > V_0$):} Choose the exponential tilt $\lambda := (2a + 10)/\varepsilon_0 + 2 > 2$, so $2 y_0 - (\lambda - 2) P_{\mathrm{low}}(t) \le 2 y_0 - (\lambda - 2) V_0 = -10\sqrt{L_2 L_3}$. Because $t \notin B_{\mathrm{ext}}$ ensures $|P_{\mathrm{low}}(t)| \le 100 K^{3/2}$, replacing $\ee^{\lambda P_{\mathrm{low}}(t)}$ by $4(\mathrm{truncExp}_{R_{\mathrm{deg}}}(\frac{\lambda}{2} P_{\mathrm{low}}(t)))^2$ at degree $R_{\mathrm{deg}} := \lfloor (\lambda/2 + 1)\cdot 1000 K^2 \rfloor$ and applying 1D Gallagher Sobolev at interval width $\delta = \ee^{-k_0}$ together with truncated-exponential Montgomery--Vaughan moments of $P_{\mathrm{low}}$ (whose variance is $V_{\mathrm{low}} = \frac{1}{2}\sum_{p \in S_{\mathrm{low}}} p^{-1} \le \frac{1}{2} k_0 + 12$) bounds the sum by $\ll (L_2 + 1)^2 \exp(2 C_{\mathrm{rem}} - 10\sqrt{L_2 L_3} + (\frac{\lambda^2}{2} + 2)L_3 + O_\lambda(1)) \to 0$.
   \end{itemize}
+
+  \item \emph{Super-threshold cuts ($B_{c_1} := \{t \in B' : M_K(t) \ge y_0\}$).}
+  Here we execute a four-step last-exit, Lipschitz--Sobolev, and Gaussian-transfer closure:
+  \begin{enumerate}[label=(\roman*)]
+    \item \emph{Factoring out low primes:} Squaring~\eqref{eq:mid-good-majorant} keeps the explicit prefactor $\ee^{-2k_0}$ outside:
+    \[
+      \mathcal{L}_{\mathrm{mid}}^{\mathrm{good}}(t)^2
+      \le \ee^{2 C_{\mathrm{rem}}}\,\ee^{-2 k_0}\,\ee^{2 P_{\mathrm{low}}(t)} \Bigl(\sum_{j=0}^K \ee^{S_j(t)}\Bigr)^2.
+    \]
+    Set $R_{\mathrm{low}} := \lfloor 1000 K^2 \rfloor$. Since $t \notin B_{\mathrm{ext}}$ gives $|P_{\mathrm{low}}(t)| \le 100 K^{3/2} \le R_{\mathrm{low}}/10$, the truncated exponential obeys $\ee^{2 P_{\mathrm{low}}(t)} \le 4\,(\mathrm{truncExp}_{R_{\mathrm{low}}}(P_{\mathrm{low}}(t)))^2$.
+
+    \item \emph{Depth-$m$ last-exit decomposition depending only on the prefix $(Z_0, \dots, Z_{k-1})$:} Set $M_{\mathrm{cut}} := \lfloor 100 L_3 \rfloor$. Because $(K + 1)\ee^{-(M_{\mathrm{cut}} + 1)} \le 1$, all indices $j$ with $S_j(t) < M_K(t) - (M_{\mathrm{cut}} + 1)$ are absorbed into the $m = 0$ slice at cost of a factor $2$. For each depth $0 \le m \le M_{\mathrm{cut}}$, let $S_m(t) := \{j \le K : S_j(t) \ge M_K(t) - (m + 1)\}$ and let $k_m := \max S_m(t) \in \{1, \dots, K\}$ be its \emph{depth-$m$ last exit time}. Because every $j \in S_m(t)$ (including the global maximizer of $S_j$) satisfies $j \le k_m$, both $M_K(t) = \max_{0 \le j \le k_m} S_j(t)$ and $|S_m(t)|$ depend \emph{only} on the truncated prefix $Z^{(k_m)}(t) := (Z_0(t), \dots, Z_{k_m - 1}(t))$. Applying Cauchy--Schwarz over $0 \le m \le M_{\mathrm{cut}}$ with weights $(m+1)^{-1}$ ($\sum (m+1)^{-2} \le 2$) and dominating the single index $k_m$ by the sum over $k \in \{1, \dots, K\}$ gives the pointwise inequality
+    \[
+      \Bigl(\sum_{j=0}^K \ee^{S_j(t)}\Bigr)^2
+      \le 8 \sum_{m=0}^{M_{\mathrm{cut}}} (m + 1)^2 \ee^{-2m} \sum_{k=1}^K g_{k,m,0}\bigl(Z^{(k)}(t)\bigr)^2,
+    \]
+    where, with $B_{\mathrm{box}} := 100 K + 200$, $B_{\max} := 100 K^{3/2} + 200$, and the $1$-Lipschitz unit ramp $\mathrm{ramp}(x) := \min(1, \max(0, x))$, $g_{k,m,c_{\mathrm{sl}}}$ ($c_{\mathrm{sl}} \in \{0, 1\}$) is the box-ramped last-exit functional on $\R^k$ cutting off $|z_r| \le B_{\mathrm{box}} - 150 + c_{\mathrm{sl}}$, $M_k \in [y_0 - 1 - c_{\mathrm{sl}}, B_{\max} - 150 + c_{\mathrm{sl}}]$, and $S_k \ge M_k - (m + 2 + c_{\mathrm{sl}})$, multiplied by $\ee^{M_k}\sum_{j=0}^k \mathrm{ramp}(S_j - M_k + m + 2 + c_{\mathrm{sl}})$.
+
+    \item \emph{1D Lipschitz--Sobolev discretization, exact $\ee^{-2k_0}$ cancellation, and Gaussian transfer:} Fix $(k, m)$ with $1 \le k \le K$, and set $A(x) := \mathrm{truncExp}_{R_{\mathrm{low}}}(P_{\mathrm{low}}(x))$ and interval width $\delta_k := \ee^{-(k_0 + k)} \le 1$. Because $B_{c_1}$ is $1$-separated, the intervals $[t - \delta_k/2, t + \delta_k/2]$ ($t \in B_{c_1}$) are pairwise disjoint inside $[T_0 - 1, 2T_0 + 1]$. Applying the 1D Lipschitz--Sobolev inequality on each interval dominates $(A(t) g_{k,m,0}(Z^{(k)}(t)))^2$ by
+    \[
+      \frac{1}{\delta_k} \int_{t - \delta_k/2}^{t + \delta_k/2}
+        \Bigl(3 A(x)^2 + 2(\delta_k A'(x))^2 + 200 A(x)^2 \Bigl(\delta_k \sum_{r=0}^{k-1} |Z_r'(x)|\Bigr)^2\Bigr)\,
+        g_{k,m,1}\bigl(Z^{(k)}(x)\bigr)^2\,\dd x.
+    \]
+    Define the unboxed last-exit hat functional on $\R^K$ (and similarly on $\R^k$) and its compactly supported box truncation on $\R^k$ by
+    \begin{align*}
+      \widehat{h}_{K,k,m,y_0}(z)
+      &:= \mathbf{1}_{\{M_k \ge y_0 - 42,\; S_k \ge M_k - (m + 83)\}}\,
+          \ee^{2 M_k}\, \bigl\lvert\{0 \le j \le k : S_j \ge M_k - (m + 83)\}\bigr\rvert^2, \\
+      h_{k,m}(z)
+      &:= \mathbf{1}_{\{\max_r |z_r| \le B_{\mathrm{box}},\; M_k \le B_{\max}\}}\,
+          \widehat{h}_{k,k,m,y_0}(z)
+    \end{align*}
+    (so $\|h_{k,m}\|_{L^1} \le (2 B_{\mathrm{box}})^k \ee^{2 B_{\max}}(k+1)^2 = \exp(O(K^{3/2})) < \infty$). Bounding $g_{k,m,1}^2$ by Kolmogorov $\sigma$-smoothing of $h_{k,m}$ (up to an absolute factor $\ll \ee^{80}$ accounting for the Gaussian tail shifts $42$ and $83$), we apply weighted Montgomery--Vaughan Gaussian comparison (Proposition~\ref{prop:known-cz-harper}(iv)) with smoothing width $\sigma = 10/\sqrt{K}$, frequency ball radius $R_f := 10 K^{5/4}$, Taylor degree $q := \lfloor 1000 K^3 \rfloor$, and low-prime degree $R_{\mathrm{low}} = \lfloor 1000 K^2 \rfloor$. Because $S_{\mathrm{low}}$ is disjoint from every shell $\mathcal{I}_r$ and has variance $V_{\mathrm{low}} \le \frac{1}{2} k_0 + 12$ by Mertens's theorem, the low-prime $L^2$ moment contributes $\ee^{2 V_{\mathrm{low}}} \le \ee^{k_0 + 24}$, while Gallagher's derivative estimate gives $\delta_k^2 \sum_{p \in \mathcal{I}_r} (\log p)^2 / p \ll \ee^{2(r - k)}$ (summing geometrically to $O(1)$). Dividing by $\delta_k = \ee^{-(k_0 + k)}$ costs $\ee^{k_0 + k}$, so multiplying by the outer $\ee^{-2 k_0}$ prefactor produces the exact cancellation
+    \[
+      \ee^{-2 k_0} \cdot \delta_k^{-1} \cdot \ee^{2 V_{\mathrm{low}}}
+      \le \ee^{-2 k_0} \cdot \ee^{k_0 + k} \cdot \ee^{k_0 + 24}
+      = \ee^{24}\,\ee^k
+    \]
+    with \emph{zero $L_3$ loss}. Meanwhile, $\sigma^2 R_f^2 / 4 = 2500 K^{3/2} \gg 2 B_{\max} + K\log K$ and $B_{\mathrm{nat}}^{2q + 2R_{\mathrm{low}} + 2} \le x_{L_2'}^{2q + 2R_{\mathrm{low}} + 2} \le T_0^{O(L_3 L_2^{-8})} \ll T_0$ force the entire MV + Taylor + Bessel + high-frequency transfer error below $\ee^{-1500 K^{3/2}}$. Since each shell variance is $\frac{1}{2} - \sigma^2$, the $\sigma$-smoothing restores exact variance $\frac{1}{2}$; dropping the box truncation and marginalizing from $\R^k$ to $\R^K$ gives $\E_{\Prob_k}[h_{k,m}] \le \E_{\Prob_K}[\widehat{h}_{K,k,m,y_0}]$, transferring each $(k, m)$ term directly to $\ee^k\,\E_{\Prob_K}[\widehat{h}_{K,k,m,y_0}]$ under the standard Gaussian walk measure $\Prob_K$ of Proposition~\ref{prop:known-ballot}.
+
+    \item \emph{Post-transfer first-maximum split in Gaussian space $\Prob_K$:} Only \emph{after} transferring each $(k, m)$ term individually to $\Prob_K$, we decompose the event $\{M_k \ge y_0 - 42\} \cap \{S_k \ge M_k - (m + 83)\}$ according to the \emph{first maximum} $k_* \in \{1, \dots, k\}$ of $(S_j)_{0 \le j \le k}$. By independence of Gaussian increments under $\Prob_K$, each $(k, k_*)$ term factors into a pre-maximum segment $[0, k_*]$ weighted by $\ee^{k_*}\ee^{2 S_{k_*}}(\mathrm{occ}_{\mathrm{pre}})^2$ times an independent post-maximum segment $[k_*, k]$ of length $s := k - k_*$ weighted by $\ee^s (\mathrm{occ}_{\mathrm{post}})^2$ on $\{\forall j \in \{1,\dots,s\},\, S_j < 1\} \cap \{S_s \ge -(m + 83)\}$. The pre-maximum segment is controlled by the discrete ballot density and Williams's 3D Bessel bridge (Proposition~\ref{prop:known-ballot}(i)--(ii), where $\ee^{2 S_{k_*}}$ cancels $\ee^{-2 S_{k_*}}$ completely), while the post-maximum segment is controlled by the killed Brownian Green supremum, Khas'minskii's exponential occupation-time tail, and Girsanov's last-exit bound $\ll (m + O(1))\ee^{2m}/s^{3/2}$ (Proposition~\ref{prop:known-ballot}(iii)--(iv), whose $\sum_{s \ge 1} s^{-3/2} < \infty$ summability absorbs the sum over $k \ge k_*$ while the outer $\ee^{-2m}$ cancels $\ee^{2m}$ up to polynomial factors in $m$). Summing over $0 \le m \le M_{\mathrm{cut}}$ and $1 \le k \le K$ yields
+    \[
+      \sum_{m=0}^{M_{\mathrm{cut}}} (m+1)^2 \ee^{-2m} \sum_{k=1}^K \ee^k\,\E_{\Prob_K}\bigl[\widehat{h}_{K,k,m,y_0}\bigr]
+      \ll (M_{\mathrm{cut}} + 90)^{13}(\log(K+2))^4 \Bigl(\sqrt{K}\,\ee^{-(y_0 - 42)^2 / K} + \frac{1}{K}\Bigr).
+    \]
+    Multiplying by $\ee^{2 C_{\mathrm{rem}}} = \exp(O(\sqrt{L_3}))$ and substituting $K \in [\frac{9}{10} L_2, L_2]$ and $y_0 = a\sqrt{L_2 L_3}$ with $a > 1/\sqrt{2}$ (Proposition~\ref{prop:known-ballot}(v)) gives total Case~2 bound $\ll \exp(O(\sqrt{L_3}) - \eta_a L_3) \to 0$ as $T_0 \to \infty$, where $\eta_a := \min(\frac{1}{2}, \frac{a^2 - 1/2}{2}) > 0$.
+  \end{enumerate}
 \end{enumerate}
 Combining the four segments proves clause~\textup{(1)(iii)} of Theorem~\ref{thm:ballot-sqrt2} for already-safe cuts.
 
 \subsection{Calder\'on--Zygmund Boxes and the Safe-Cut Reduction for Arbitrary Cuts}
 \label{subsec:safecut-reduction}
 
-Now let $B \subset [T_0, 2T_0]$ be an \emph{arbitrary} $\Delta_M$-separated cut set, without assuming that cuts avoid high-density zero clusters or satisfy zero separation. Apply Proposition~\ref{prop:known-cz-harper}(i) to the critical-strip zeros in $(-3T_0, 6T_0]$ at threshold $M_0 = L_3^{1/5}$ to produce pairwise-separated closed boxes $\mathcal{B} = \{[I_1, I_2]\}$. By Proposition~\ref{prop:known-cz-harper}(ii) (Carneiro--Chandee--Milinovich), any box $I \in \mathcal{B}$ meeting $[T_0, 2T_0]$ cannot have physical length $\ge 1$ for large $T_0$ (since $\mu_{T_0}(I_1, I_2) \ge \frac{M_0}{6} W_{T_0}(I_1, I_2)$ would contradict $N(t+1) - N(t) = \frac{1}{2\pi}L_T + O(L_T/L_2)$ once $M_0/6 > 2$). Applying the short-interval bound at $h = I_2 - I_1 < 1$ therefore forces
+Now let $B \subset [T_0, 2T_0]$ be an \emph{arbitrary} $\Delta_M$-separated cut set, without assuming that cuts avoid high-density zero clusters or satisfy zero separation. Apply Proposition~\ref{prop:known-cz-harper}(i) to the critical-strip zeros in $(-3T_0, 6T_0]$ at threshold $M_0 = L_3^{1/5}$ to produce pairwise-separated closed boxes $\mathcal{B} = \{[I_1, I_2]\}$. We first prove globally that $I_2 - I_1 < 1$ for \emph{every} $I \in \mathcal{B}$: if $I_2 - I_1 \ge 1$, then $(a, b) := (I_1, I_2) \cap (-3T_0, 6T_0)$ either is empty (giving $\mu_{T_0}(I_1, I_2) = 0$) or has length $b - a \le I_2 - I_1$ and is covered by $\lceil b - a \rceil \le 2(I_2 - I_1)$ unit intervals inside $[-3T_0, 6T_0]$. By the unconditional global Riemann--von Mangoldt unit-interval zero count ($\le 4 A_0 L_T$ zeros per unit interval on $[-3T_0, 6T_0]$), this gives $\mu_{T_0}(I_1, I_2) \le 8 A_0 (I_2 - I_1) L_T = 16\pi A_0 W_{T_0}(I_1, I_2)$, contradicting the density floor $\mu_{T_0}(I_1, I_2) \ge \frac{M_0}{6} W_{T_0}(I_1, I_2)$ once $M_0 > 96\pi A_0$. Consequently, every box $I \in \mathcal{B}$ intersecting $[T_0, 2T_0]$ satisfies $I_1 \in [T_0/2, 3T_0]$, $I_2 \le 6T_0$, and $h := I_2 - I_1 \in (0, 1)$, validly placing $I$ in the domain of Proposition~\ref{prop:known-cz-harper}(ii) (Carneiro--Chandee--Milinovich), which forces
 \[
-  \frac{M_0}{6} W_{T_0}(I_1, I_2) \le \mu_{T_0}(I_1, I_2) \le W_{T_0}(I_1, I_2) + C_{\mathrm{CCM}}\frac{L_T}{L_2},
+  \frac{M_0}{6} W_{T_0}(I_1, I_2) \le \mu_{T_0}(I_1, I_2) \le W_{T_0}(I_1, I_2) + C_{\mathrm{CCM}}\frac{L_T}{L_2}.
 \]
-and for $M_0 \ge 12$ we obtain $W_{T_0}(I_1, I_2) \le 12 C_{\mathrm{CCM}} L_T / (M_0 L_2)$ and hence physical width
+For $M_0 \ge 12$, this yields $2 W_{T_0}(I_1, I_2) \le \mu_{T_0}(I_1, I_2)$ and hence $\frac{M_0}{6} W_{T_0}(I_1, I_2) \le \mu_{T_0}(I_1, I_2) \le 2 C_{\mathrm{CCM}} L_T / L_2$, giving $W_{T_0}(I_1, I_2) \le 12 C_{\mathrm{CCM}} L_T / (M_0 L_2)$ and physical width
 \[
   I_2 - I_1 \le \frac{24\pi C_{\mathrm{CCM}}}{M_0 L_2} = o(1).
 \]
 
 We define $\mathrm{safeCut} : \R \to \R$ as follows. For any $t \in [T_0, 2T_0]$:
 \begin{itemize}
-  \item If $t$ lies inside a box $I = [I_1, I_2] \in \mathcal{B}$, snap $t$ to whichever endpoint $I_1$ or $I_2$ lies inside $[T_0, 2T_0]$ (if both do, pick $I_2$; if $I_1 < T_0 < I_2$, pick $I_2 \in [T_0, 2T_0]$; if $I_1 < 2T_0 < I_2$, pick $I_1 \in [T_0, 2T_0]$, which exists because $I_2 - I_1 < 1 < T_0$). By Proposition~\ref{prop:known-cz-harper}(i), every box endpoint already avoids $\bigcup_{J \in \mathcal{B}} (J_1, J_2)$, obeys bounded local density $\le 2 M_0$, and has zero separation $\ge \pi/((M_0+1)L_T)$, while moving $t$ by at most $I_2 - I_1 \le 24\pi C_{\mathrm{CCM}} / (M_0 L_2)$.
-  \item If $t \notin \bigcup_{I \in \mathcal{B}} [I_1, I_2]$, consider a unit-spacing interval $J_t \subset [T_0, 2T_0]$ of length $\alpha_0(T_0)$ containing $t$. Because $t$ lies outside all boxes, $J_t$ contains at most $M_0$ zeros (counted with multiplicity); by the pigeonhole principle on the $\le M_0 + 1$ sub-gaps inside $J_t$, there exists a point $u = \mathrm{safeCut}(t) \in J_t$ separated from every zero in $(u - \alpha_0(T_0), u + \alpha_0(T_0)]$ by at least $\frac{\alpha_0(T_0)}{2(M_0+1)} = \frac{\pi}{(M_0+1)L_T}$, moving $t$ by at most $\alpha_0(T_0)$ and preserving bounded local density $\le 2 M_0$ (if $u$ happens to touch a box, snapping to the nearer endpoint of that box preserves all properties within the same displacement cap).
+  \item If $t$ lies inside a box $I = [I_1, I_2] \in \mathcal{B}$, snap $t$ to $I_1$ if $I_1 \ge T_0$ (so $I_1 \in [T_0, 2T_0]$ since $I_1 \le t \le 2T_0$), and otherwise to $I_2$ (so $I_2 \in [T_0, 2T_0]$ since $T_0 \le t \le I_2 < I_1 + 1 < T_0 + 1 \le 2T_0$). By Proposition~\ref{prop:known-cz-harper}(i), every box endpoint avoids $\bigcup_{J \in \mathcal{B}} (J_1, J_2)$, obeys bounded local density $\le 2 M_0$, and has zero separation $\ge \pi/((M_0+1)L_T)$, while moving $t$ by at most $I_2 - I_1 \le 24\pi C_{\mathrm{CCM}} / (M_0 L_2)$.
+  \item If $t \notin \bigcup_{I \in \mathcal{B}} [I_1, I_2]$, pick a closed interval $J_t = [a, a + \alpha_0(T_0)] \subset [T_0, 2T_0]$ of length $\alpha_0(T_0)$ containing $t$, and branch first on whether any box $I \in \mathcal{B}$ meets the open interior $\mathrm{int}(J_t) = (a, a + \alpha_0(T_0))$:
+  \begin{enumerate}[label=(\alph*)]
+    \item If some $I \in \mathcal{B}$ contains a point $x \in \mathrm{int}(J_t)$, then since $t \notin [I_1, I_2]$, the box endpoint separating $t$ from $x$ ($I_1$ if $t < x$, or $I_2$ if $x < t$) lies strictly between $t$ and $x$, hence inside $J_t \subset [T_0, 2T_0]$ at displacement $\le \alpha_0(T_0)$ from $t$, and inherits all safe-cut properties from Proposition~\ref{prop:known-cz-harper}(i).
+    \item Otherwise $\mathrm{int}(J_t)$ is disjoint from $\bigcup_{I \in \mathcal{B}} [I_1, I_2]$; in particular its midpoint lies outside all boxes, so Proposition~\ref{prop:known-cz-harper}(i) gives $\mu_{T_0}(a, a + \alpha_0(T_0)) \le M_0$. By the pigeonhole principle on the $\le M_0 + 1$ sub-gaps inside $\mathrm{int}(J_t)$ formed by the zeros in $(a, a + \alpha_0(T_0))$ together with the endpoints $a$ and $a + \alpha_0(T_0)$, there exists $u = \mathrm{safeCut}(t) \in \mathrm{int}(J_t)$ (automatically avoiding all boxes, with $|u - t| \le \alpha_0(T_0)$ and bounded local density $\le 2 M_0$) separated from every zero in $\mathcal{Z}(-3T_0, 6T_0)$ by at least $\frac{\alpha_0(T_0)}{2(M_0+1)} = \frac{\pi}{(M_0+1)L_T}$.
+  \end{enumerate}
 \end{itemize}
 Because the maximum displacement $\max(\alpha_0(T_0), 24\pi C_{\mathrm{CCM}}/(M_0 L_2)) = o(1) \le \Delta_M/4$ for large $T_0$, the triangle inequality guarantees $|\mathrm{safeCut}(t_1) - \mathrm{safeCut}(t_2)| \ge |t_1 - t_2| - 2(\Delta_M/4) \ge \Delta_M/2$ for all distinct $t_1, t_2 \in B$. Thus $\mathrm{safeCut}$ is injective on $B$, $B_{\mathrm{safe}} := \mathrm{safeCut}(B)$ is $(\Delta_M/2)$-separated, and applying Section~\ref{subsec:middle-band-ballot} at exponent $c' = (c + \sqrt{2})/2 \in (\sqrt{2}, c)$ (noting $\Delta_M/2 \ge \exp(c'\sqrt{L_2 L_3})$ for large $T_0$) immediately yields $\frac{1}{T_0}\sum_{u \in B_{\mathrm{safe}}} \mathcal{L}_0(\omega_R; u)^2 < \varepsilon$. Finally, clause~\textup{(3)} of Theorem~\ref{thm:ballot-sqrt2} follows directly by combining clause~\textup{(1)} with Theorem~\ref{thm:barriers} below (since $\sqrt{2} < c < 2 < 2\sqrt{2}$). \begin{proof}[Proof of Theorem~\ref{thm:ballot-sqrt2}]
 Combining the continuous-abscissa top-sliver $s$-moment bound of Section~\ref{subsec:top-sliver-moment}, the four-segment cut-energy closure of Sections~\ref{subsec:sub-micro-and-top}--\ref{subsec:middle-band-ballot}, the Calder\'on--Zygmund safe-cut reduction of Section~\ref{subsec:safecut-reduction}, and the strict divergence of both comparison barrier energies at every $c \in (\sqrt{2}, 2)$ established in Theorem~\ref{thm:barriers} yields all three clauses of Theorem~\ref{thm:ballot-sqrt2}.
@@ -631,17 +714,42 @@ Rearranging~\eqref{eq:comon-quad} gives the exact cancellation of the outer expo
 \[
   \ee^{-v}\,\ee^{2 y^*(v, s)} = \frac{1}{\sqrt{s + 1}}\,\ee^{-y^*(v, s)^2 / s}.
 \]
-Because $s \in [L_2/2, L_2]$, we have $\frac{1}{\sqrt{s+1}} \asymp L_2^{-1/2}$. Moreover, expanding $y^*(v, s) = \frac{x}{1 + \sqrt{1 + x/s}}$ (where $x = v - \frac{1}{2}\log(s+1)$) shows that for $v = u + w$ with $w \in [0, 10 L_2/u]$ and $s = L_2 - \tau$ with $\tau \in [0, R]$:
+For every $x \ge 0$, the elementary identity $\sqrt{1 + x} - 1 - (\frac{x}{2} - \frac{x^2}{8}) = \frac{x^2}{8} - \frac{x^2}{2(\sqrt{1+x}+1)^2} \ge 0$ gives the uniform lower bound
+\[
+  y^*(v, s) = s\Bigl(\sqrt{1 + \frac{v_{\mathrm{eff}}}{s}} - 1\Bigr)
+  \ge \frac{v_{\mathrm{eff}}}{2} - \frac{v_{\mathrm{eff}}^2}{8 s},
+  \qquad v_{\mathrm{eff}} := v - \frac{1}{2}\log(s + 1) \ge 0.
+\]
 \begin{itemize}
-  \item $y^*(u + w, L_2 - \tau) - y^*(u, L_2) = \frac{w}{2} - O\!\bigl(\frac{u w}{L_2} + \frac{u^2 \tau}{L_2^2}\bigr)$, so $2 y^*(u + w, L_2 - \tau) - (u + w)$ decreases linearly at rate $\asymp \frac{u}{2 L_2}$ in $w$ and at rate $\asymp \frac{u^2}{4 L_2^2}$ in $\tau$.
-  \item Integrating $\tau \in [0, R]$ contributes a factor $\asymp \frac{L_2^2}{u^2}$ (squared: $\frac{L_2^4}{u^4}$), while integrating $w \in [0, 10 L_2/u]$ contributes a factor $\asymp \frac{L_2}{u}$.
-  \item Multiplying by the prefactor $L_2^{-1/2} \ee^{-u^2/(4 L_2)}$ yields total scale
+  \item \emph{Lower bound (all $L_2 \ge 16$ and $u^2 \ge 16 L_2$):} Restrict the double integral~\eqref{eq:comon-energy-def} to the sub-rectangle $[u, u + L_2/u] \times [L_2 - L_2^2/u^2, L_2]$ (contained in $[u, u + 10 L_2/u] \times [L_2 - R, L_2]$). On this sub-rectangle, $v_{\mathrm{eff}} \le v \le u + L_2/u$ gives $v_{\mathrm{eff}}^2 \le u^2 + 2L_2 + L_2^2/u^2 \le u^2 + 3L_2$, while $s \ge L_2(1 - L_2/u^2)$ and $L_2/u^2 \le \frac{1}{16} \le \frac{1}{2}$ give $1/s \le (1 + 2 L_2/u^2)/L_2$. Multiplying yields
   \[
-    L_2^{-1/2} \cdot \frac{L_2}{u} \cdot \left(\frac{L_2^2}{u^2}\right)^2 \ee^{-u^2/(4 L_2)}
-    = \frac{L_2^{9/2}}{u^5}\,\ee^{-u^2/(4 L_2)}.
+    \frac{v_{\mathrm{eff}}^2}{8 s}
+    \le \frac{u^2 + 3 L_2}{8}\,\frac{1 + 2 L_2/u^2}{L_2}
+    = \frac{u^2}{8 L_2} + \frac{5}{8} + \frac{6 L_2}{8 u^2}
+    \le \frac{u^2}{8 L_2} + 2.
+  \]
+  Hence $y^*(v, s) - \frac{v}{2} \ge -\frac{1}{4}\log(L_2 + 1) - \frac{u^2}{8 L_2} - 2$. Integrating over $s$ (width $L_2^2/u^2$), squaring, integrating over $v$ (width $L_2/u$), and using $\sqrt{L_2 + 1} \le \sqrt{2 L_2}$ yields
+  \[
+    \mathcal{E}_{\mathrm{com}}(L_2, u)
+    \ge \frac{L_2}{u} \cdot \left(\frac{L_2^2}{u^2}\right)^2 \frac{\ee^{-4}}{\sqrt{L_2 + 1}}\,\ee^{-u^2/(4 L_2)}
+    \ge \frac{\ee^{-4}}{\sqrt{2}}\,\frac{L_2^{9/2}}{u^5}\,\ee^{-u^2/(4 L_2)}.
+  \]
+  \item \emph{Upper bound (under $u^3 \le L_2^2$ and $u\log(L_2 + 1) \le L_2$):} On the full rectangle $[u, u + 10 L_2/u] \times [L_2 - R, L_2]$, set $u_e := u - \frac{1}{2}\log(L_2 + 1) \in [0, u]$ (noting $\log(L_2 + 1) \le 4\sqrt{L_2} \le u$). Since $v_{\mathrm{eff}} \ge u_e$ and $u_e \le u \le L_2 \le 2s$, we have $y^*(v, s) \ge \frac{u_e}{2} - \frac{u_e^2}{8 s} \ge 0$. Squaring and dividing by $s \in [L_2/2, L_2]$ gives
+  \[
+    \frac{y^*(v, s)^2}{s}
+    \ge \frac{u_e^2}{4 s} - \frac{u_e^3}{8 s^2}
+    \ge \frac{u^2 - u\log(L_2 + 1)}{4 L_2} - \frac{u^3}{2 L_2^2}
+    \ge \frac{u^2}{4 L_2} - \frac{1}{4} - \frac{1}{2}
+    \ge \frac{u^2}{4 L_2} - 1.
+  \]
+  Substituting this and $(s + 1)^{-1/2} \le \sqrt{2/L_2}$ into~\eqref{eq:comon-quad} gives the pointwise bound $\ee^{2 y^*(v, s) - v} \le \frac{\sqrt{2}\,\ee}{\sqrt{L_2}}\,\ee^{-u^2/(4 L_2)}$. Integrating over $s \in [L_2 - R, L_2]$ (width $R = 8 L_2^2/u^2$, squared: $64 L_2^4/u^4$) and $v \in [u, u + 10 L_2/u]$ (width $10 L_2/u$) gives
+  \[
+    \mathcal{E}_{\mathrm{com}}(L_2, u)
+    \le \frac{10 L_2}{u} \cdot \left(\frac{8 L_2^2}{u^2}\right)^2 \frac{\sqrt{2}\,\ee}{\sqrt{L_2}}\,\ee^{-u^2/(4 L_2)}
+    = 640\sqrt{2}\,\ee\,\frac{L_2^{9/2}}{u^5}\,\ee^{-u^2/(4 L_2)}.
   \]
 \end{itemize}
-Carrying out the explicit monotonicity and convexity bounds on the upper and lower halves of the integration rectangle (using $u^3 \le L_2^2$ and $u\log(L_2+1) \le L_2$ for the upper bound so that the cubic Taylor remainder $O(u^3/L_2^2)$ and log-shift $O(u\log(L_2+1)/L_2)$ remain $O(1)$) establishes the exact constants $\frac{\ee^{-4}}{\sqrt{2}}$ and $640\sqrt{2}\,\ee$ in Theorem~\ref{thm:barriers}(1)(i).
+This establishes both inequalities of Theorem~\ref{thm:barriers}(1)(i).
 
 Substituting $u = c\sqrt{L_2 \log L_2}$ yields
 \[
@@ -658,20 +766,29 @@ Fix $s > 0$ and $p \ge 0$. Since $0 \le F_{\mathrm{com}}(L_2, u; v, s) \le y^*(v
   \int_{v_0}^\infty \ee^{2p y^*(v, s) - v}\,\dd v
   = \frac{1}{\sqrt{s + 1}} \int_0^\infty \Bigl(2 + \frac{2y}{s}\Bigr) \ee^{2(p-1)y - y^2 / s}\,\dd y.
 \]
-Completing the square $2(p-1)y - y^2/s = (p-1)^2 s - (y - (p-1)s)^2/s$ and evaluating the Gaussian and half-Gaussian integrals yields
+Completing the square $2(p-1)y - y^2/s = (p-1)^2 s - (y - (p-1)s)^2/s$ and splitting the Jacobian factor as $2 + \frac{2y}{s} = 2p + \frac{2(y - (p-1)s)}{s}$ yields
+\[
+  \int_0^\infty \Bigl(2p + \frac{2(y - (p-1)s)}{s}\Bigr)\ee^{-(y - (p-1)s)^2 / s}\,\dd y
+  \le 2p\sqrt{\pi s} + \ee^{-(p-1)^2 s}
+  \le 2p\sqrt{\pi s} + 1.
+\]
+Dividing by $\sqrt{s+1}$ (using $\sqrt{s/(s+1)} \le 1$ and $1/\sqrt{s+1} \le 1$) and adding the $(0, v_0]$ contribution $1 \le \ee^{(p-1)^2 s}$ yields
 \[
   \int_0^\infty \ee^{2p F_{\mathrm{com}}(L_2, u; v, s) - v}\,\dd v
   \le (2\sqrt{\pi} p + 2)\,\ee^{(p-1)^2 s},
 \]
 uniformly for all $s > 0$ and $p \ge 0$.
 
-For the $k$-scale vertical Harper moments, fix $k \ge 1$, nondecreasing scales $0 < s_0 \le \dots \le s_{k-1}$, nonnegative weights $a_j \ge 0$, and let $A_j := \sum_{i \ge j} a_i$. Outside the active support $v \in [u, u + 10 L_2/u]$, $F_{\mathrm{com}}$ vanishes identically and contributes at most $1$. On the active window, let $J := \{j : s_j \in I_w\}$ be the set of active indices (if $J = \emptyset$ the integral equals $1$). Let $j_{\min} := \min J$, set $s_* := s_{j_{\min}} \in I_w$, and denote the active weight sum by $B_0 := \sum_{j \in J} a_j \le A_0$. Since $y^*(v, s)$ is nondecreasing in $s$, $s_* \ge L_2 - R \ge L_2/2$, and $v \le 2u$ on the active window, the derivative bound $\partial_s y^*(v, s) \le \frac{v^2}{8 s^2}$ yields, for every $j \in J$,
-\[
-  0 \le y^*(v, s_j) - y^*(v, s_*)
-  \le \frac{v^2}{8 s_*^2}(s_j - s_*)
-  \le \frac{4 u^2}{2 L_2^2} \cdot \frac{8 L_2^2}{u^2}
-  = 16.
-\]
+For the $k$-scale vertical Harper moments, fix $k \ge 1$, nondecreasing scales $0 < s_0 \le \dots \le s_{k-1}$, nonnegative weights $a_j \ge 0$, and let $A_j := \sum_{i \ge j} a_i$. Outside the active support $v \in [u, u + 10 L_2/u]$, $F_{\mathrm{com}}$ vanishes identically and contributes at most $1$. On the active window, let $J := \{j : s_j \in I_w\}$ be the set of active indices (if $J = \emptyset$ the integral equals $1$). Let $j_{\min} := \min J$, set $s_* := s_{j_{\min}} \in I_w$, and denote the active weight sum by $B_0 := \sum_{j \in J} a_j \le A_0$. Set $w(s) := \max(0, v - \frac{1}{2}\log(s+1))$; for every $j \in J$, since $s_* \le s_j$ gives $w(s_j) \le w_* := w(s_*) \le v$, replacing $w(s_j)$ by $w_*$ increases $y^*(v, s_j)$ and rationalizing $\sqrt{s^2 + s w_*} - s = w_*/(r(s) + 1)$ with $r(s) := \sqrt{1 + w_*/s} \ge 1$ yields the exact one-sided upper bound
+\begin{align*}
+  y^*(v, s_j) - y^*(v, s_*)
+  &\le \frac{w_*}{r(s_j) + 1} - \frac{w_*}{r(s_*) + 1}
+   = \frac{w_*^2(s_j - s_*)}{s_* s_j (r(s_j) + 1)(r(s_*) + 1)(r(s_*) + r(s_j))} \\
+  &\le \frac{v^2}{8 s_*^2}(s_j - s_*)
+   \le \frac{4 u^2}{2 L_2^2} \cdot \frac{8 L_2^2}{u^2}
+   = 16,
+\end{align*}
+using $(r(s_j)+1)(r(s_*)+1)(r(s_*)+r(s_j)) \ge 8$, $s_* s_j \ge s_*^2 \ge L_2^2/4$, and $v \le u + 10 L_2/u \le 2u$ (as $u^2 \ge 16 L_2$).
 Summing against $a_j$ gives $\sum_{j=0}^{k-1} a_j F_{\mathrm{com}}(L_2, u; v, s_j) \le B_0 y^*(v, s_*) + 16 B_0$. Applying the $1$-scale bound at scale $s_*$ and exponent $p = B_0$ gives
 \[
   \int_0^\infty \exp\!\Bigl(2\sum_{j=0}^{k-1} a_j F_{\mathrm{com}}(L_2, u; v, s_j) - v\Bigr)\,\dd v
@@ -740,7 +857,7 @@ which has exact modulus $1/N = |a_{\mathrm{true}}(0)|$, yielding relative square
 \subsection{Non-Adaptive, Uniform, Macro-Separated, and Bulk Shattering}
 \label{subsec:stackr-shattering}
 
-For clause~\textup{(1)(iii)}, given $C_{\mathrm{na}} > 0$, invoke Proposition~\ref{prop:known-tt25} to obtain $\beta, c', C' > 0$ and an exceptional set $E \subset [\sqrt{X}, X]$ of logarithmic density $\le C'(\log X)^{-c'}$ outside which any $R$ pairwise $(\log 2)$-separated shells $\omega_r \in [2, \beta\log\log X]$ satisfy $\frac{1}{R}\|\mathbf{D}_\omega\|_{L^2_W}^2 \ge \frac{1}{3}$ (since $\frac{6}{\pi^2}\log 2 > 0.42 > \frac{1}{3}$). Choosing $R := \max(1, \lceil 3 C_{\mathrm{na}} \rceil + 1)$ (or $\lceil 3 C_{\mathrm{na}} C_{\mathrm{unif}} \rceil + 1$ when comparing against $J_{-1}(T_0)/T_0 \le C_{\mathrm{unif}}$ under RH and $\mathrm{HardGap}(\delta_{\mathrm{gap}}, T_0)$ via Proposition~\ref{prop:known-cz-harper}(iii), adjusting $X_0$ so $\beta\log\log X_0 \ge 2 + R\log 2$) immediately forces both $C_{\mathrm{na}}/R < \frac{1}{3} \le \frac{1}{R}\|\mathbf{D}_\omega\|_{L^2_W}^2$ unconditionally and $(C_{\mathrm{na}}/R)(J_{-1}(T_0)/T_0) < \frac{1}{R}\|\mathbf{D}_\omega\|_{L^2_W}^2$ under RH and $\mathrm{HardGap}(\delta_{\mathrm{gap}}, T_0)$.
+For clause~\textup{(1)(iii)}, given $C_{\mathrm{na}} > 0$, invoke Proposition~\ref{prop:known-tt25} to obtain $\beta, c', C' > 0$ and an exceptional set $E \subset [\sqrt{X}, X]$ of logarithmic density $\le C'(\log X)^{-c'}$ outside which any $R$ pairwise $(\log 2)$-separated shells $\omega_r \in [2, \beta\log\log X]$ satisfy $\frac{1}{R}\|\mathbf{D}_\omega\|_{L^2_W}^2 \ge \frac{1}{3}$ (since $\frac{6}{\pi^2}\log 2 > 0.42 > \frac{1}{3}$). Setting $R := \max(1,\, \lceil 3 C_{\mathrm{na}} \rceil + 1,\, \lceil 3 C_{\mathrm{na}} C_{\mathrm{unif}} \rceil + 1)$ (where $C_{\mathrm{unif}} = C_{\mathrm{unif}}(\delta_{\mathrm{gap}}) > 0$ and $T_{\mathrm{Har}}$ come from Proposition~\ref{prop:known-cz-harper}(iii)) and choosing $X_0$ large enough so that both $\beta\log\log X_0 \ge 2 + R\log 2$ and $\sqrt{X_0} \ge T_{\mathrm{Har}}$ (ensuring $T_0 \ge T_{\mathrm{Har}}$ for every $T_0 \in [\sqrt{X}, X] \setminus E$) immediately forces both $C_{\mathrm{na}}/R < \frac{1}{3} \le \frac{1}{R}\|\mathbf{D}_\omega\|_{L^2_W}^2$ unconditionally and $(C_{\mathrm{na}}/R)(J_{-1}(T_0)/T_0) < \frac{1}{R}\|\mathbf{D}_\omega\|_{L^2_W}^2$ under RH and $\mathrm{HardGap}(\delta_{\mathrm{gap}}, T_0)$.
 
 For clause~\textup{(1)(iv)} (macro-separated sparse-spike shattering under RH and $\mathrm{HardGap}(\delta_{\mathrm{gap}}, T_0)$), apply H\"older's inequality with exponent $p \in (1, 2]$ to $\sum_{\rho \in E} \delta(\rho)^2 |\zeta'(\rho)|^{-2}$ (using $\delta(\rho)^{2q} \le \delta(\rho)^2$ since $|\delta(\rho)| \le 1$ and $q = p/(p-1) > 1$):
 \[
@@ -754,7 +871,7 @@ By the $[1,2]$-uniform Harper bound $J_{-p}(T_0) \le C_{\mathrm{unif}} T_0 (\log
 \]
 Choosing $p = 1 + \frac{C_{\mathrm{sub}}}{2\sqrt{L_2}} \in (1, 2]$ (for $T_0$ large) makes the exponent $-\frac{C_{\mathrm{sub}}^2}{4p} \le -\frac{C_{\mathrm{sub}}^2}{8}$; picking $C_{\mathrm{sub}}$ large enough so $\max(1, C_{\mathrm{unif}})\exp(-C_{\mathrm{sub}}^2/8) < \varepsilon$ yields the claimed bound.
 
-For clause~\textup{(1)(v)} (Zero-Hard-Gap $B_{\mathrm{L}}$-bulk shattering under \textbf{RH alone}), apply the exact same H\"older step on $E \subset \mathcal{Z}(T, 2T) \cap B_{\mathrm{L}}(T; C_0, C_1)$ with fixed $p = 1 + \min(\frac{1}{2}, \frac{\lambda}{2}) \in (1, 1 + \lambda)$. By Proposition~\ref{prop:known-cz-harper}(iii), $J_{-p}(T; B_{\mathrm{L}}(T; C_0, C_1)) \ll_{C_0, C_1, p} T L_T^{(p-1)^2}$, while the budget hypothesis gives $\frac{1}{T}\sum_{\rho \in E} \delta(\rho)^2 \le L_T^{-\lambda}$. The resulting exponent of $L_T$ is
+For clause~\textup{(1)(v)} (Zero-Hard-Gap $B_{\mathrm{L}}$-bulk shattering under \textbf{RH alone}), replacing $C_1 \ge 0$ by $\tilde{C}_1 := \max(C_1, 2)$ (since $B_{\mathrm{L}}(T; C_0, C_1) \subseteq B_{\mathrm{L}}(T; C_0, \tilde{C}_1)$ by monotonicity in $C_1$, and $\tilde{C}_1 \in [2, L_2(T)/4]$ for $T$ sufficiently large), apply the exact same H\"older step on $E \subset \mathcal{Z}(T, 2T) \cap B_{\mathrm{L}}(T; C_0, \tilde{C}_1)$ with fixed $p = 1 + \min(\frac{1}{2}, \frac{\lambda}{2}) \in (1, 1 + \lambda)$. By Proposition~\ref{prop:known-cz-harper}(iii), the restricted negative moment obeys $J_{-p}(T; B_{\mathrm{L}}(T; C_0, \tilde{C}_1)) \ll_{C_0, \tilde{C}_1, p} T L_T^{(p-1)^2}$, while the budget hypothesis gives $\frac{1}{T}\sum_{\rho \in E} \delta(\rho)^2 \le L_T^{-\lambda}$. The resulting exponent of $L_T$ is
 \[
   -\lambda\Bigl(1 - \frac{1}{p}\Bigr) + \frac{(p-1)^2}{p} = \frac{p-1}{p}\bigl((p-1) - \lambda\bigr) < 0,
 \]
@@ -803,7 +920,7 @@ Averaging the resulting diagonal sum over the grid offset $t_0 \in [0, \Delta_M]
   \frac{1}{\Delta_M} \int_0^{\Delta_M} \frac{1}{T_0} \sum_{b=0}^{\lfloor T_0/\Delta_M \rfloor - 1} \mathcal{L}_\eta(\omega_R; T_0 + t_0 + b\Delta_M)^2\,\dd t_0
   \le \frac{1}{\Delta_M T_0} \int_{T_0}^{2T_0} \mathcal{L}_\eta(\omega_R; t)^2\,\dd t.
 \]
-By Cauchy--Schwarz on $\int_\eta^{1/2} \ee^{-\omega_R \alpha / 2} |\zeta(\frac{1}{2}+\alpha+\ii t)|^{-1}\,\dd\alpha$ against the weight $\ee^{-\omega_R \alpha / 2} \alpha^{-1/2}$ (using $\int_\eta^{1/2} \ee^{-\omega_R \alpha / 2} \alpha^{-1/2}\,\dd\alpha \le 2\sqrt{2\pi/\omega_R}$) and the Hard-Gap horizontal negative-moment bound $\frac{1}{T_0}\int_{T_0}^{2T_0} |\zeta(\frac{1}{2}+\alpha+\ii t)|^{-2}\,\dd t \le C_\delta / \alpha$ from~\cite{Sun2026HardGap}, the right-hand side is bounded by $\frac{8\pi C_\delta}{\Delta_M \omega_R}$. Multiplying by $241(1 + 4/(\omega_R\Delta_M)^2)$ shows that whenever $\Delta_M > (1 + 28920\pi C_\delta)/\omega_R$, the entire double sum is strictly less than $\frac{1}{3} \le \mathcal{E}_{\mathrm{sh}}(\ee^{\omega_R}, T_0)$ for every $T_0 \in [\sqrt{X}, X]\setminus E$ from Proposition~\ref{prop:known-tt25}. This proves Theorem~\ref{thm:stackr}(3).
+By Cauchy--Schwarz on $\int_\eta^{1/2} \ee^{-\omega_R \alpha / 2} |\zeta(\frac{1}{2}+\alpha+\ii t)|^{-1}\,\dd\alpha$ against the weight $\ee^{-\omega_R \alpha / 2} \alpha^{-1/2}$ (using $\int_\eta^{1/2} \ee^{-\omega_R \alpha / 2} \alpha^{-1/2}\,\dd\alpha \le 2\sqrt{2\pi/\omega_R}$) and the Hard-Gap horizontal negative-moment bound $\frac{1}{T_0}\int_{T_0}^{2T_0} |\zeta(\frac{1}{2}+\alpha+\ii t)|^{-2}\,\dd t \le C_\delta / \alpha$ from Proposition~\ref{prop:known-cz-harper}(iii) (cf.~\cite{Sun2026HardGap}, taking $X_0$ large enough so $\sqrt{X_0} \ge T_{\mathrm{Har}}$ and $\beta\log\log X_0 \ge 2$), the right-hand side is bounded by $\frac{8\pi C_\delta}{\Delta_M \omega_R}$. Whenever $\Delta_M > (1 + 28920\pi C_\delta)/\omega_R$, we have $\omega_R\Delta_M > 1$ and hence $1 + 4/(\omega_R\Delta_M)^2 \le 5$, so multiplying by $241(1 + 4/(\omega_R\Delta_M)^2) \le 1205$ bounds the entire double sum by $\frac{9640\pi C_\delta}{\Delta_M \omega_R} < \frac{1}{3} \le \mathcal{E}_{\mathrm{sh}}(\ee^{\omega_R}, T_0)$ for every $T_0 \in [\sqrt{X}, X]\setminus E$ from Proposition~\ref{prop:known-tt25}. This proves Theorem~\ref{thm:stackr}(3).
 
 Finally, as a direct H\"older corollary for clause~\textup{(4)} (Laplace-cancelled $\exp(C\sqrt{L_2})$ under RH, $\mathrm{HardGap}(\delta_{\mathrm{gap}}, T_0)$, and $S = o(1)$), the elementary inequality $|a + b|^2 \le 2|a|^2 + 2|b|^2$ splits
 \[

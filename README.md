@@ -33,7 +33,7 @@ Unconditionally:
 ### Theorem 1.3 — Multi-Shell Unit-Circle Lock, Mesoscopic Valley Seal, and Fixed-Grid Upgrade
 
 Stacking $R$ well-separated dyadic Möbius Dirichlet shells into $L^2_W([T_0, 2T_0]; \mathbb{C}^R)$ yields:
-1. Exact diagonal annihilation on unit-circle phase shifts ($\lvert 1 - e^{-4\pi i \delta} \rvert^2 - 2\,\mathrm{Re}(1 - e^{-4\pi i \delta}) = 0$), an exact Parseval residual floor $= 1$ on the finite $N$ Alternative Circular Unitary Ensemble $\widetilde{\mathrm{ACUE}}(N)$, unconditional non-adaptive shattering, RH-only multiscale-bulk $B_{\mathrm{L}}$ shattering, and (under RH + local $\delta$-Hard-Gap) uniform-budget and macro-separated sparse-spike shattering down to $L_T^{-1}\exp(-C\sqrt{L_2})$;
+1. Exact diagonal annihilation on unit-circle phase shifts ($`\lvert 1 - e^{-4\pi i \delta} \rvert^2 - 2\,\mathrm{Re}(1 - e^{-4\pi i \delta}) = 0`$), an exact Parseval residual floor $= 1$ on the finite $N$ Alternative Circular Unitary Ensemble $\widetilde{\mathrm{ACUE}}(N)$, unconditional non-adaptive shattering, RH-only multiscale-bulk $B_{\mathrm{L}}$ shattering, and (under RH + local $\delta$-Hard-Gap) uniform-budget and macro-separated sparse-spike shattering down to $L_T^{-1}\exp(-C\sqrt{L_2})$;
 2. An exact Minkowski circle-sum gap and full $\Theta(L_T^{-1})$-budget mesoscopic balanced-pair saddle-valley seal (unconditional);
 3. Under RH + local $\delta$-Hard-Gap, a fixed-grid discontinuous block-phase refutation down to $\Delta_M \gg L_2^{-1}$ via smooth $\omega$-averaging of a twice-differentiable Fourier–Laplace kernel;
 4. Under RH + local $\delta$-Hard-Gap and an additional small-remainder condition $S = o(1)$, a Laplace-cancelled bound breaking the branching-random-walk barrier down to $\exp(C\sqrt{L_2})$.
